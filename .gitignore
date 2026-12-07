@@ -13,13 +13,14 @@
 !/vite.config.js
 !/README.md
 
-# Whitelist source and public directories
+# Whitelist source, public, and /pupuya sub-site directories
 !/public/
 !/src/
+!/pupuya/
 
 # Standard Node / Vite ignores inside whitelisted paths
-node_modules/
-dist/
-dist-ssr/
+**/node_modules/
+**/dist/
+**/dist-ssr/
 *.local
 .DS_Store

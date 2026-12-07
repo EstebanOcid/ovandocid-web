@@ -1,4 +1,4 @@
-name: Deploy Ovando Cid Web to GitHub Pages
+name: Deploy Ovando Cid & Pupuya to GitHub Pages
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Casa Matriz (Ovando Cid)
+      - name: Checkout repositorio (Ovando Cid + Pupuya)
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -27,24 +27,38 @@ jobs:
           node-version: 22
           cache: 'npm'
 
-      - name: Install dependencies & build Ovando Cid (/)
+      - name: Build Casa Matriz Ovando Cid (/)
         run: |
           npm ci
           npm run build
 
-      # Si existe una subcarpeta `pupuya/` en este repositorio, la compila automáticamente en `/pupuya`
-      - name: Build sub-site /pupuya (if present in repo)
+      - name: Build o copiar sub-sitio Pupuya (/pupuya)
         run: |
           if [ -f "pupuya/package.json" ]; then
-            echo "Building /pupuya sub-application..."
-            npm --prefix pupuya ci
+            echo "Compilando aplicación Pupuya para /pupuya/..."
+            if [ -f "pupuya/package-lock.json" ]; then
+              npm --prefix pupuya ci
+            else
+              npm --prefix pupuya install
+            fi
             npm --prefix pupuya run build -- --base=/pupuya/
             mkdir -p dist/pupuya
-            cp -r pupuya/dist/* dist/pupuya/
+            if [ -d "pupuya/dist" ]; then
+              cp -r pupuya/dist/* dist/pupuya/
+            elif [ -d "pupuya/build" ]; then
+              cp -r pupuya/build/* dist/pupuya/
+            elif [ -d "pupuya/out" ]; then
+              cp -r pupuya/out/* dist/pupuya/
+            fi
+            if [ -f "dist/pupuya/index.html" ] && [ ! -f "dist/pupuya/404.html" ]; then
+              cp dist/pupuya/index.html dist/pupuya/404.html
+            fi
           elif [ -f "pupuya/index.html" ]; then
-            echo "Copying static /pupuya site..."
+            echo "Copiando sitio estático Pupuya en /pupuya/..."
             mkdir -p dist/pupuya
             cp -r pupuya/* dist/pupuya/
+          else
+            echo "Carpeta pupuya/ aún sin aplicación web; publicando solo raíz (/)."
           fi
 
       - name: Setup GitHub Pages
