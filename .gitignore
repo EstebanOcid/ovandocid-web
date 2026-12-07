@@ -1,0 +1,25 @@
+# Ignore everything in home workspace by default, then whitelist web project files
+/*
+
+# Whitelist project root config files
+!/.gitignore
+!/.github/
+!/.oxlintrc.json
+!/index.html
+!/package.json
+!/package-lock.json
+!/postcss.config.js
+!/tailwind.config.js
+!/vite.config.js
+!/README.md
+
+# Whitelist source and public directories
+!/public/
+!/src/
+
+# Standard Node / Vite ignores inside whitelisted paths
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store

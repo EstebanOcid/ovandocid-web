@@ -1,0 +1,67 @@
+name: Deploy Ovando Cid Web to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Casa Matriz (Ovando Cid)
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies & build Ovando Cid (/)
+        run: |
+          npm ci
+          npm run build
+
+      # Si existe una subcarpeta `pupuya/` en este repositorio, la compila automáticamente en `/pupuya`
+      - name: Build sub-site /pupuya (if present in repo)
+        run: |
+          if [ -f "pupuya/package.json" ]; then
+            echo "Building /pupuya sub-application..."
+            npm --prefix pupuya ci
+            npm --prefix pupuya run build -- --base=/pupuya/
+            mkdir -p dist/pupuya
+            cp -r pupuya/dist/* dist/pupuya/
+          elif [ -f "pupuya/index.html" ]; then
+            echo "Copying static /pupuya site..."
+            mkdir -p dist/pupuya
+            cp -r pupuya/* dist/pupuya/
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload production artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
