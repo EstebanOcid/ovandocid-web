@@ -60,7 +60,7 @@ export default function AgeGateModal() {
       {/* Fondo atmosférico oscuro con foto de barrica de la casa en baja clave */}
       <div className="absolute inset-0 bg-charcoal">
         <img
-          src="/assets/craft-barrel-airlock.jpg"
+          src="./assets/craft-barrel-airlock.jpg"
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover opacity-20 scale-105"

@@ -9,7 +9,7 @@ export default function BrandLogo({ variant = 'dark', className = 'h-10' }) {
   return (
     <span className={`relative inline-flex items-center select-none ${className}`}>
       <img
-        src="/assets/logo-ovando-cid-dark.png"
+        src="./assets/logo-ovando-cid-dark.png"
         alt="OVANDO CID — Casa Productora de Licores y Cervezas"
         width="814"
         height="260"
@@ -18,7 +18,7 @@ export default function BrandLogo({ variant = 'dark', className = 'h-10' }) {
         }`}
       />
       <img
-        src="/assets/logo-ovando-cid-light.png"
+        src="./assets/logo-ovando-cid-light.png"
         alt=""
         aria-hidden="true"
         width="814"

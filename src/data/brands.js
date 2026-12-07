@@ -39,29 +39,29 @@ export const brands = [
     abv: '20° G.L.',
     volume: '750 cc',
     origin: 'Chile',
-    image: '/assets/pupuya-bottle-peaches.jpg',
-    secondaryImage: '/assets/pupuya-coastal-sunset.jpg',
-    brandLogo: '/assets/logo-pupuya-dark.png',
-    brandLogoLight: '/assets/logo-pupuya-light.png',
+    image: './assets/pupuya-bottle-peaches.jpg',
+    secondaryImage: './assets/pupuya-coastal-sunset.jpg',
+    brandLogo: './assets/logo-pupuya-dark.png',
+    brandLogoLight: './assets/logo-pupuya-light.png',
     gallery: [
       {
-        src: '/assets/pupuya-bottle-peaches.jpg',
+        src: './assets/pupuya-bottle-peaches.jpg',
         caption: 'Presentación oficial 750 cc envuelta en papel ilustrado de autor',
       },
       {
-        src: '/assets/pupuya-coastal-sunset.jpg',
+        src: './assets/pupuya-coastal-sunset.jpg',
         caption: 'Ritual costero al atardecer frente al Pacífico chileno',
       },
       {
-        src: '/assets/pupuya-spritz-cocktail.jpg',
+        src: './assets/pupuya-spritz-cocktail.jpg',
         caption: 'Pupuya Spritz Costero con romero fresco y flor de lavanda',
       },
       {
-        src: '/assets/pupuya-lifestyle-terrace.jpg',
+        src: './assets/pupuya-lifestyle-terrace.jpg',
         caption: 'El nuevo carácter dorado del aperitivo chileno contemporáneo',
       },
       {
-        src: '/assets/pupuya-neon-bar.jpg',
+        src: './assets/pupuya-neon-bar.jpg',
         caption: 'Presencia en barras de autor y sala de degustación de la casa',
       },
     ],
@@ -86,7 +86,7 @@ export const brands = [
       {
         name: 'Pupuya Spritz Costero',
         subtitle: 'Cóctel insignia de aperitivo',
-        image: '/assets/pupuya-spritz-cocktail.jpg',
+        image: './assets/pupuya-spritz-cocktail.jpg',
         glassware: 'Copa balón amplia con abundante hielo cristalino',
         recipe: [
           '60 ml de Pupuya — Licor de Huesillo',
@@ -98,7 +98,7 @@ export const brands = [
       {
         name: 'Pupuya en las Rocas & Piel Cítrica',
         subtitle: 'Servicio puro de sobremesa',
-        image: '/assets/pupuya-lifestyle-toast.jpg',
+        image: './assets/pupuya-lifestyle-toast.jpg',
         glassware: 'Vaso corto Old Fashioned con cubo de hielo macizo',
         recipe: [
           '75 ml de Pupuya — Licor de Huesillo frío',
@@ -130,7 +130,7 @@ export const brands = [
     abv: '43° G.L. (Est.)',
     volume: '750 cc / Growler',
     origin: 'Chile',
-    image: '/assets/white-dog-editorial.jpg',
+    image: './assets/white-dog-editorial.jpg',
     tastingNotes: {
       color: 'Cristalino absoluto, brillante y de densidad limpia.',
       nose: 'Maíz dulce y cebada malteada, pan recién horneado, pimienta blanca y notas minerales.',
@@ -195,19 +195,19 @@ export const brands = [
     abv: '5.5° – 8.5° G.L.',
     volume: '330 cc · Barril On-Trade',
     origin: 'Chile',
-    image: '/assets/hero-goblet-chiaroscuro.jpg',
-    secondaryImage: '/assets/beers-trio-goblets.jpg',
+    image: './assets/hero-goblet-chiaroscuro.jpg',
+    secondaryImage: './assets/beers-trio-goblets.jpg',
     gallery: [
       {
-        src: '/assets/hero-goblet-chiaroscuro.jpg',
+        src: './assets/hero-goblet-chiaroscuro.jpg',
         caption: 'Servicio en copa oficial Ovando Cid — perfil rubí y espuma cremosa',
       },
       {
-        src: '/assets/beers-trio-goblets.jpg',
+        src: './assets/beers-trio-goblets.jpg',
         caption: 'Trilogía experimental en desarrollo: Amber, Dark Stout y Red Ale de guarda',
       },
       {
-        src: '/assets/beer-amber-goblet.jpg',
+        src: './assets/beer-amber-goblet.jpg',
         caption: 'Expresión ámbar de cuerpo equilibrado y carácter maltoso',
       },
     ],

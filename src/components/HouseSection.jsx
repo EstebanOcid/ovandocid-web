@@ -64,7 +64,7 @@ export default function HouseSection() {
               {/* Fotografía vertical principal: Bodega de barricas de roble */}
               <figure className="relative overflow-hidden bg-charcoal shadow-[0_24px_60px_rgba(18,18,18,0.12)]">
                 <img
-                  src="/assets/house-oak-barrels.jpg"
+                  src="./assets/house-oak-barrels.jpg"
                   alt="Sala de barricas de roble con válvulas de fermentación en la bodega de Casa Ovando Cid"
                   loading="lazy"
                   className="w-full aspect-[4/5] object-cover object-center transition-transform duration-1000 ease-luxury hover:scale-[1.03]"
@@ -78,7 +78,7 @@ export default function HouseSection() {
               {/* Fotografía secundaria superpuesta: Fundadores y barra de degustación */}
               <div className="mt-6 sm:mt-0 sm:w-72 sm:-mt-20 sm:-ml-8 relative z-10 bg-bone p-2.5 shadow-[0_18px_45px_rgba(18,18,18,0.14)] border border-charcoal/10">
                 <img
-                  src="/assets/house-founders-bar.jpg"
+                  src="./assets/house-founders-bar.jpg"
                   alt="Maestros fundadores de Ovando Cid junto a la torre de tiraje experimental"
                   loading="lazy"
                   className="w-full aspect-[4/3] object-cover"

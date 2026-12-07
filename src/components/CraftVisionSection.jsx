@@ -31,7 +31,7 @@ export default function CraftVisionSection() {
       {/* Textura fotográfica atmosférica lateral sutil */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-1/2 opacity-20">
         <img
-          src="/assets/craft-barrel-airlock.jpg"
+          src="./assets/craft-barrel-airlock.jpg"
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover object-center"
@@ -106,7 +106,7 @@ export default function CraftVisionSection() {
           <div className="lg:col-span-5 space-y-6 reveal-up reveal-delay-1">
             <figure className="border border-bone/12 bg-obsidian overflow-hidden">
               <img
-                src="/assets/beers-trio-goblets.jpg"
+                src="./assets/beers-trio-goblets.jpg"
                 alt="Copas grabadas de Casa Ovando Cid con distintas expresiones cerveceras de bodega"
                 loading="lazy"
                 className="w-full aspect-[3/2] object-cover transition-transform duration-1000 ease-luxury hover:scale-105"
@@ -120,7 +120,7 @@ export default function CraftVisionSection() {
             <div className="grid grid-cols-2 gap-6">
               <figure className="border border-bone/12 bg-obsidian overflow-hidden">
                 <img
-                  src="/assets/pupuya-neon-bar.jpg"
+                  src="./assets/pupuya-neon-bar.jpg"
                   alt="Ambiente nocturno de barra con sello luminoso Pupuya"
                   loading="lazy"
                   className="w-full aspect-[4/5] object-cover transition-transform duration-1000 ease-luxury hover:scale-105"
