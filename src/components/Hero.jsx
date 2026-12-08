@@ -99,15 +99,15 @@ export default function Hero() {
           </div>
 
           <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-bone leading-[1.06] mb-7">
-            El arte de destilar{' '}
+            El arte de madurar{' '}
             <span className="italic text-amber-gold">origen</span> y{' '}
             <span className="italic">carácter.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-bone/80 font-light leading-relaxed max-w-xl mb-10">
             <strong className="font-medium text-bone">Ovando Cid</strong> es una casa independiente
-            dedicada a la creación de licores de autor, destilados de pequeño lote y cervezas con
-            identidad territorial. Tradición, paciencia de bodega y mirada contemporánea en cada copa.
+            dedicada a la elaboración de licores de autor y cervezas con identidad territorial.
+            Fermentación, reposo paciente y maduración de bodega en cada copa.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6">

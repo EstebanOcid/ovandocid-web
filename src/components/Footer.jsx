@@ -19,8 +19,8 @@ export default function Footer({ onSelectBrand }) {
               <BrandLogo variant="light" className="h-12 sm:h-14" />
             </a>
             <p className="text-sm text-bone/65 font-light leading-relaxed max-w-sm">
-              Casa productora independiente de licores de autor, destilados de grano y cervezas de
-              guarda. Tradición chilena, ingredientes nobles y precisión contemporánea.
+              Casa productora independiente de licores de autor y cervezas de guarda. Fermentación,
+              reposo, maduración en bodega e ingredientes nobles con identidad chilena.
             </p>
             <p className="text-[11px] uppercase tracking-editorial text-amber-gold/85">
               Chile · Casa Matriz

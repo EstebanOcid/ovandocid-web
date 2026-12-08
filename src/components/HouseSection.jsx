@@ -31,14 +31,14 @@ export default function HouseSection() {
               <p>
                 <strong className="font-medium text-graphite">Casa Ovando Cid</strong> nace con una
                 convicción clara: crear en Chile una casa productora capaz de reunir bajo un mismo
-                estándar de excelencia la maceración licorera de autor, la destilación de pequeño
-                lote y la elaboración cervecera de guarda.
+                estándar de excelencia la maceración licorera de autor, la fermentación artesanal y
+                el reposo y maduración en bodega.
               </p>
               <p>
                 Lejos de las fórmulas estandarizadas, trabajamos cada receta desde el ingrediente
                 primario —como el huesillo secado al sol de nuestros valles, hierbas botánicas y
-                maltas seleccionadas— respetando los tiempos naturales de extracción, fermentación y
-                reposo en barricas de roble.
+                maltas seleccionadas— respetando los tiempos naturales de extracción, fermentación,
+                reposo y crianza en barricas de roble.
               </p>
               <p>
                 Nuestro portafolio está concebido como una colección viva para mesas, barras de
@@ -49,7 +49,7 @@ export default function HouseSection() {
             {/* Sello / cita editorial */}
             <blockquote className="mt-10 pt-8 border-t border-charcoal/10">
               <p className="font-serif italic text-xl sm:text-2xl text-graphite leading-snug mb-3">
-                “Destilar y fermentar no es acelerar la naturaleza, sino custodiar su carácter hasta
+                “Fermentar y madurar no es acelerar la naturaleza, sino custodiar su reposo hasta
                 el instante exacto en que alcanza armonía.”
               </p>
               <footer className="text-[11px] uppercase tracking-editorial text-graphite-muted">

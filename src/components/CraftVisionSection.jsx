@@ -5,19 +5,19 @@ const LAB_DISCIPLINES = [
     code: 'I',
     title: 'Maceración Botánica & Frutal',
     detail:
-      'Extracciones lentas en frío y temperatura controlada que preservan intactos los aceites esenciales, aromas primarios y carácter natural de cada cosecha.',
+      'Extracciones lentas en frío y a temperatura controlada que preservan intactos los aceites esenciales, aromas primarios y carácter natural de cada cosecha.',
   },
   {
     code: 'II',
-    title: 'Destilación de Pequeño Lote',
+    title: 'Fermentación de Autor',
     detail:
-      'Cortes rigurosos de corazón pensados para expresar la nobleza del grano y sentar las bases de nuestras futuras guardas y espirituosos.',
+      'Procesos fermentativos cuidados en lotes acotados, seleccionando levaduras, maltas y materias primas nobles para construir estructura, complejidad aromática y perfil gastronómico.',
   },
   {
     code: 'III',
-    title: 'Cervecería & Guarda en Roble',
+    title: 'Reposo & Maduración en Roble',
     detail:
-      'Fermentaciones de perfil gastronómico y maduración en barricas seleccionadas donde licores, destilados y cervezas dialogan entre sí.',
+      'Guarda paciente en bodega y crianza en barricas seleccionadas donde el tiempo redondea perfiles, integra aromas y aporta profundidad a nuestros licores y cervezas.',
   },
 ]
 

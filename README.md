@@ -1,6 +1,6 @@
 # OVANDO CID — Sitio Web Corporativo (Brand House)
 
-Sitio web corporativo de **Casa Ovando Cid**, casa productora chilena de licores de autor, destilados de pequeño lote y cervezas de guarda.
+Sitio web corporativo de **Casa Ovando Cid**, casa productora chilena de licores de autor y cervezas, especializada en maceración, fermentación, reposo y maduración en bodega.
 
 ## Tecnologías
 

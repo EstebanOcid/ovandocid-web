@@ -1,14 +1,14 @@
 /**
  * OVANDO CID — Portafolio Centralizado de Marcas
  * ---------------------------------------------------------------------------
- * Arquitectura escalable: Para agregar un nuevo licor, destilado o cerveza,
+ * Arquitectura escalable: Para agregar un nuevo licor, espirituoso o cerveza,
  * basta con añadir un nuevo objeto al arreglo `brands` respetando la estructura:
  *
  * Campos principales requeridos:
  * - id: string único (slug)
  * - name: nombre comercial de la marca
  * - subtitle: denominación o estilo (ej. "Licor de Huesillo", "Estilo Whisky")
- * - category: 'Licores' | 'Destilados' | 'Cervezas'
+ * - category: 'Licores' | 'Espirituosos' | 'Cervezas'
  * - status: 'available' | 'coming_soon'
  * - statusLabel: texto visual de la etiqueta ('Disponible' | 'Próximamente' | 'En desarrollo')
  * - featured: boolean (si es true y status === 'available', se presenta como tarjeta destacada)
@@ -19,7 +19,7 @@
  * - image: ruta de imagen principal (o null para usar placeholder oscuro minimalista de la casa)
  */
 
-export const BRAND_CATEGORIES = ['Todos', 'Licores', 'Destilados', 'Cervezas']
+export const BRAND_CATEGORIES = ['Todos', 'Licores', 'Espirituosos', 'Cervezas']
 
 export const brands = [
   {
@@ -117,31 +117,31 @@ export const brands = [
     id: 'white-dog',
     name: 'WHITE DOG',
     subtitle: 'Estilo Whisky',
-    denomination: 'Destilado de Grano Sin Guarda · Espíritu Puro',
-    category: 'Destilados',
+    denomination: 'Espirituoso Estilo Whisky · Carácter Puro',
+    category: 'Espirituosos',
     status: 'coming_soon',
     statusLabel: 'Próximamente',
     featured: false,
-    tagline: 'El corazón desnudo del grano recién salido del alambique.',
+    tagline: 'Carácter crudo, franco y auténtico inspirado en la pureza del grano.',
     description:
-      'Destilado de grano con carácter crudo, honesto y sin concesiones. Antes del roble y del paso del tiempo existe el espíritu en su estado más puro: cereal fermentado con precisión y cortado en el punto exacto de corazón.',
+      'Propuesta de estilo whisky con perfil directo, limpio y sin concesiones. Una expresión honesta trabajada en bodega mediante reposo controlado y afinación precisa para resaltar las notas primarias de cereal.',
     story:
-      'White Dog rinde tributo a la tradición destiladora previa a la barrica. Una edición de carácter indómito pensada para bartenders, coleccionistas y paladares que buscan experimentar la expresión aromática primaria del grano destilado por Casa Ovando Cid.',
-    abv: '43° G.L. (Est.)',
+      'White Dog explora la vertiente más indómita del estilo whisky antes de las largas guardas en madera. Una edición pensada para barras contemporáneas, coctelería de autor y paladares que buscan un carácter franco y expresivo bajo el sello de Casa Ovando Cid.',
+    abv: '40° – 43° G.L. (Est.)',
     volume: '750 cc / Growler',
     origin: 'Chile',
     image: './assets/white-dog-editorial.jpg',
     tastingNotes: {
       color: 'Cristalino absoluto, brillante y de densidad limpia.',
       nose: 'Maíz dulce y cebada malteada, pan recién horneado, pimienta blanca y notas minerales.',
-      palate: 'Ataque vibrante y cálido; dulzor natural del cereal, textura oleosa y especia viva.',
+      palate: 'Ataque vibrante y cálido; dulzor natural del cereal, textura sedosa y especia viva.',
       finish: 'Seco, franco y persistente, con eco de grano tostado.',
     },
     technicalSheet: [
-      { label: 'Categoría', value: 'Destilado de Grano — Estilo White Dog Whisky' },
-      { label: 'Estado', value: 'Lotes finales de afinación · Próximo lanzamiento' },
-      { label: 'Graduación Estimada', value: '43° G.L.' },
-      { label: 'Perfil', value: 'Sin paso por madera · Corte selectivo de corazón' },
+      { label: 'Categoría', value: 'Espirituoso — Estilo White Dog Whisky' },
+      { label: 'Estado', value: 'En reposo y afinación de bodega · Próximo lanzamiento' },
+      { label: 'Graduación Estimada', value: '40° – 43° G.L.' },
+      { label: 'Perfil', value: 'Carácter puro de grano · Reposo controlado sin madera' },
     ],
   },
   {
@@ -157,7 +157,7 @@ export const brands = [
     description:
       'Una arquitectura secreta de hierbas nativas, raíces amargas, cortezas y flores maceradas lentamente en oscuridad. Noctua nace como el gran digestivo botánico de Ovando Cid: profundo, balsámico y magnético.',
     story:
-      'Bautizado en honor al búho que custodia el silencio de nuestra bodega, Noctua equilibra amargor elegante, frescor herbal y calidez especiada para cerrar la mesa o estructurar coctelería clásica de autor.',
+      'Bautizado en honor al búho que custodia el silencio de nuestra bodega, Noctua equilibra amargor elegante, frescor herbal y calidez especiada mediante reposo paciente para cerrar la mesa o estructurar coctelería clásica de autor.',
     abv: '32° G.L. (Est.)',
     volume: '750 cc',
     origin: 'Chile',
@@ -173,7 +173,7 @@ export const brands = [
     },
     technicalSheet: [
       { label: 'Categoría', value: 'Licor de Hierbas & Amaro de Autor' },
-      { label: 'Estado', value: 'En reposo y ensamblaje botánico · Próximamente' },
+      { label: 'Estado', value: 'En reposo y maduración botánica · Próximamente' },
       { label: 'Graduación Estimada', value: '32° G.L.' },
       { label: 'Servicio Sugerido', value: 'Puro a temperatura de cava, sobre roca o en alta coctelería' },
     ],
@@ -182,16 +182,16 @@ export const brands = [
     id: 'linea-cervecera',
     name: 'LÍNEA CERVECERA',
     subtitle: 'Cervezas de Casa Ovando Cid',
-    denomination: 'Fermentaciones de Autor & Guarda en Barrica',
+    denomination: 'Fermentaciones de Autor & Maduración en Barrica',
     category: 'Cervezas',
     status: 'coming_soon',
     statusLabel: 'En desarrollo',
     featured: false,
-    tagline: 'Maltas de carácter, fermentación paciente y diálogo con nuestras barricas.',
+    tagline: 'Maltas de carácter, fermentación paciente y maduración junto a nuestras barricas.',
     description:
-      'La expresión cervecera de Ovando Cid explora estilos de inspiración europea y experimental: desde ales cobrizas y stouts sedosas hasta lotes envejecidos en las mismas barricas de roble que habitan nuestra bodega.',
+      'La expresión cervecera de Ovando Cid explora estilos de inspiración europea y experimental: desde ales cobrizas y stouts sedosas hasta lotes reposados y madurados en las barricas de roble que habitan nuestra bodega.',
     story:
-      'En Casa Ovando Cid la cervecería y la destilería comparten techo, filosofía y rigor técnico. Actualmente en desarrollo de recetas definitivas para formato botella y líneas exclusivas de barril para gastronomía.',
+      'En Casa Ovando Cid la cervecería y la bodega de maceración y crianza comparten techo, filosofía y rigor técnico. Actualmente en desarrollo de recetas definitivas para formato botella y líneas exclusivas de barril para gastronomía.',
     abv: '5.5° – 8.5° G.L.',
     volume: '330 cc · Barril On-Trade',
     origin: 'Chile',
