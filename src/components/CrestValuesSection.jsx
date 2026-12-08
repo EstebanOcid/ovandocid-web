@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MousePointerClick } from 'lucide-react'
+import { MousePointerClick, Pin } from 'lucide-react'
 import { CREST_VALUES } from '../data/brands'
 
 const CX = 281
@@ -37,11 +37,15 @@ function describeArc(cx, cy, radius, startAngle, endAngle) {
 }
 
 export default function CrestValuesSection() {
-  const [activeId, setActiveId] = useState(CREST_VALUES[0].id)
+  // `pinnedId` guarda el concepto que queda fijo al hacer clic;
+  // `hoveredId` muestra al instante el concepto por donde pasa el cursor.
+  const [pinnedId, setPinnedId] = useState(CREST_VALUES[0].id)
   const [hoveredId, setHoveredId] = useState(null)
 
+  const displayedId = hoveredId || pinnedId
   const activeConcept =
-    CREST_VALUES.find((item) => item.id === activeId) || CREST_VALUES[0]
+    CREST_VALUES.find((item) => item.id === displayedId) || CREST_VALUES[0]
+  const isPinnedActive = activeConcept.id === pinnedId
 
   return (
     <section
@@ -75,8 +79,8 @@ export default function CrestValuesSection() {
                 aria-label="Conceptos interactivos del emblema Ovando Cid"
               >
                 {CREST_VALUES.map((concept) => {
-                  const isSelected = concept.id === activeId
-                  const isHovered = concept.id === hoveredId
+                  const isDisplayed = concept.id === displayedId
+                  const isPinned = concept.id === pinnedId
                   const midAngle = (concept.startAngle + concept.endAngle) / 2
                   const beacon = polarToCartesian(CX, CY, 182, midAngle)
                   const sectorPath = describeAnnularSector(
@@ -90,10 +94,10 @@ export default function CrestValuesSection() {
                   const hitPath = describeAnnularSector(
                     CX,
                     CY,
-                    118,
-                    188,
-                    concept.startAngle - 4,
-                    concept.endAngle + 4
+                    116,
+                    190,
+                    concept.startAngle - 5,
+                    concept.endAngle + 5
                   )
                   const outerGuideArc = describeArc(
                     CX,
@@ -109,40 +113,42 @@ export default function CrestValuesSection() {
                       id={`crest-hotspot-${concept.id}`}
                       role="button"
                       tabIndex={0}
-                      aria-pressed={isSelected}
-                      aria-label={`Ver definición de ${concept.name}`}
-                      onClick={() => setActiveId(concept.id)}
+                      aria-pressed={isPinned}
+                      aria-label={`${concept.name} — pasa el cursor para explorar o haz clic para fijar`}
+                      onClick={() => setPinnedId(concept.id)}
                       onMouseEnter={() => setHoveredId(concept.id)}
                       onMouseLeave={() => setHoveredId(null)}
+                      onFocus={() => setHoveredId(concept.id)}
+                      onBlur={() => setHoveredId(null)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault()
-                          setActiveId(concept.id)
+                          setPinnedId(concept.id)
                         }
                       }}
                       className="cursor-pointer focus:outline-none"
                     >
-                      <title>{`${concept.name} — Haz clic para leer su significado`}</title>
+                      <title>{`${concept.name} — Pasa el mouse para leer o haz clic para dejar fijo`}</title>
 
                       {/* Resaltado ámbar/cobre sobre la palabra en el anillo del escudo */}
                       <path
                         d={sectorPath}
                         fill={
-                          isSelected
-                            ? 'rgba(197, 155, 95, 0.26)'
-                            : isHovered
-                              ? 'rgba(197, 155, 95, 0.14)'
+                          isDisplayed
+                            ? 'rgba(197, 155, 95, 0.27)'
+                            : isPinned
+                              ? 'rgba(197, 155, 95, 0.10)'
                               : 'rgba(197, 155, 95, 0)'
                         }
                         stroke={
-                          isSelected
+                          isDisplayed
                             ? '#C59B5F'
-                            : isHovered
-                              ? 'rgba(197, 155, 95, 0.65)'
+                            : isPinned
+                              ? 'rgba(197, 155, 95, 0.45)'
                               : 'transparent'
                         }
-                        strokeWidth={isSelected ? '2.2' : '1.5'}
-                        className="transition-all duration-300"
+                        strokeWidth={isDisplayed ? '2.2' : '1.3'}
+                        className="transition-all duration-200"
                       />
 
                       {/* Arco guía exterior fino */}
@@ -150,29 +156,27 @@ export default function CrestValuesSection() {
                         d={outerGuideArc}
                         fill="none"
                         stroke={
-                          isSelected
+                          isDisplayed
                             ? '#C59B5F'
-                            : isHovered
-                              ? 'rgba(197, 155, 95, 0.8)'
-                              : 'rgba(197, 155, 95, 0.32)'
+                            : 'rgba(197, 155, 95, 0.34)'
                         }
-                        strokeWidth={isSelected ? '2.5' : '1.2'}
-                        strokeDasharray={isSelected ? 'none' : '3 4'}
-                        className="transition-all duration-300"
+                        strokeWidth={isDisplayed ? '2.5' : '1.2'}
+                        strokeDasharray={isDisplayed ? 'none' : '3 4'}
+                        className="transition-all duration-200"
                       />
 
                       {/* Punto indicador exterior */}
                       <circle
                         cx={beacon.x}
                         cy={beacon.y}
-                        r={isSelected ? 5.5 : isHovered ? 4.5 : 3.2}
-                        fill={isSelected ? '#C59B5F' : '#181715'}
+                        r={isDisplayed ? 5.5 : 3.2}
+                        fill={isDisplayed || isPinned ? '#C59B5F' : '#181715'}
                         stroke="#C59B5F"
                         strokeWidth="1.6"
-                        className="transition-all duration-300"
+                        className="transition-all duration-200"
                       />
 
-                      {/* Área táctil amplia e invisible para clic cómodo en móvil y escritorio */}
+                      {/* Área sensible amplia para hover fluido y clic cómodo */}
                       <path d={hitPath} fill="transparent" />
                     </g>
                   )
@@ -182,7 +186,7 @@ export default function CrestValuesSection() {
 
             <p className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-amber-gold/80 text-center">
               <MousePointerClick className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
-              <span>Haz clic en cada concepto del escudo para explorar</span>
+              <span>Pasa el cursor por cada concepto o haz clic para fijarlo</span>
             </p>
           </div>
 
@@ -210,37 +214,52 @@ export default function CrestValuesSection() {
               rigen cada creación nacida en Navidad, Chile.
             </p>
 
-            {/* Botonera sincronizada de los 4 conceptos */}
+            {/* Botonera sincronizada de los 4 conceptos (también responde a hover + clic) */}
             <div
               role="tablist"
               aria-label="Valores del emblema Ovando Cid"
               className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8"
             >
               {CREST_VALUES.map((concept) => {
-                const isSelected = concept.id === activeId
+                const isDisplayed = concept.id === displayedId
+                const isPinned = concept.id === pinnedId
                 return (
                   <button
                     key={concept.id}
                     id={`crest-tab-${concept.id}`}
                     role="tab"
-                    aria-selected={isSelected}
+                    aria-selected={isDisplayed}
                     type="button"
-                    onClick={() => setActiveId(concept.id)}
+                    onClick={() => setPinnedId(concept.id)}
                     onMouseEnter={() => setHoveredId(concept.id)}
                     onMouseLeave={() => setHoveredId(null)}
-                    className={`px-4 py-3.5 border text-left transition-all duration-300 ${
-                      isSelected
+                    onFocus={() => setHoveredId(concept.id)}
+                    onBlur={() => setHoveredId(null)}
+                    className={`relative px-4 py-3.5 border text-left transition-all duration-200 ${
+                      isDisplayed
                         ? 'bg-amber-gold text-charcoal border-amber-gold shadow-[0_10px_28px_rgba(197,155,95,0.18)]'
-                        : 'bg-obsidian/80 text-bone/80 border-bone/15 hover:border-amber-gold/55 hover:text-bone'
+                        : isPinned
+                          ? 'bg-obsidian text-bone border-amber-gold/45'
+                          : 'bg-obsidian/80 text-bone/80 border-bone/15 hover:border-amber-gold/55 hover:text-bone'
                     }`}
                   >
-                    <span
-                      className={`block text-[10px] tracking-editorial uppercase mb-1 ${
-                        isSelected ? 'text-charcoal/75 font-semibold' : 'text-amber-gold/80'
-                      }`}
-                    >
-                      {concept.number}
-                    </span>
+                    <div className="flex items-center justify-between mb-1">
+                      <span
+                        className={`text-[10px] tracking-editorial uppercase ${
+                          isDisplayed ? 'text-charcoal/75 font-semibold' : 'text-amber-gold/80'
+                        }`}
+                      >
+                        {concept.number}
+                      </span>
+                      {isPinned && (
+                        <Pin
+                          className={`w-3 h-3 ${
+                            isDisplayed ? 'text-charcoal/80' : 'text-amber-gold/80'
+                          }`}
+                          strokeWidth={1.8}
+                        />
+                      )}
+                    </div>
                     <span className="block font-serif text-xl leading-none font-medium">
                       {concept.name}
                     </span>
@@ -249,28 +268,34 @@ export default function CrestValuesSection() {
               })}
             </div>
 
-            {/* Tarjeta editorial con la definición del concepto activo */}
+            {/* Tarjeta editorial estable en altura para transición fluida al pasar el mouse */}
             <article
-              key={activeConcept.id}
               id="crest-active-definition"
               aria-live="polite"
-              className="relative border border-amber-gold/30 bg-obsidian p-7 sm:p-10 shadow-2xl transition-all duration-500"
+              className="relative border border-amber-gold/30 bg-obsidian p-7 sm:p-10 shadow-2xl min-h-[270px] flex flex-col justify-between transition-colors duration-300"
             >
-              <span className="pointer-events-none absolute top-3 right-4 font-serif italic text-5xl sm:text-6xl text-amber-gold/15 select-none">
-                {activeConcept.number}
-              </span>
+              <div>
+                <span className="pointer-events-none absolute top-3 right-4 font-serif italic text-5xl sm:text-6xl text-amber-gold/15 select-none">
+                  {activeConcept.number}
+                </span>
 
-              <p className="text-[11px] uppercase tracking-editorial text-amber-gold font-semibold mb-2">
-                {activeConcept.subtitle}
-              </p>
+                <div className="flex flex-wrap items-center gap-3 mb-2 pr-14">
+                  <p className="text-[11px] uppercase tracking-editorial text-amber-gold font-semibold">
+                    {activeConcept.subtitle}
+                  </p>
+                  <span className="text-[10px] uppercase tracking-widest text-bone/40">
+                    {isPinnedActive ? '· Fijado' : '· Haz clic para fijar'}
+                  </span>
+                </div>
 
-              <h3 className="font-serif text-3xl sm:text-4xl text-bone mb-5">
-                {activeConcept.name}
-              </h3>
+                <h3 className="font-serif text-3xl sm:text-4xl text-bone mb-5">
+                  {activeConcept.name}
+                </h3>
 
-              <p className="text-base sm:text-[1.05rem] text-bone/85 font-light leading-[1.8] mb-7">
-                {activeConcept.definition}
-              </p>
+                <p className="text-base sm:text-[1.05rem] text-bone/85 font-light leading-[1.8] mb-7">
+                  {activeConcept.definition}
+                </p>
+              </div>
 
               <div className="pt-5 border-t border-bone/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="text-[10px] uppercase tracking-editorial text-amber-gold/80">
