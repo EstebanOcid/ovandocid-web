@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { ArrowUpRight, Sparkles, Clock } from 'lucide-react'
 import { BRAND_CATEGORIES, brands } from '../data/brands'
+import { SHOW_STORE_LOCATOR } from '../data/storeLocations'
 
 /**
  * Placeholder oscuro, sobrio y minimalista para lanzamientos "Próximamente"
@@ -37,7 +38,7 @@ function MinimalDarkPlaceholder({ brand }) {
   )
 }
 
-export default function BrandsSection({ onSelectBrand }) {
+export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
   const [activeCategory, setActiveCategory] = useState('Todos')
 
   const filteredBrands = useMemo(() => {
@@ -217,13 +218,24 @@ export default function BrandsSection({ onSelectBrand }) {
                     />
                   </button>
 
-                  <a
-                    id={`btn-donde-comprar-${featuredBrand.id}`}
-                    href="#donde-encontrarnos"
-                    className="inline-flex items-center justify-center px-6 py-4 border border-charcoal/25 text-graphite text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-charcoal hover:bg-charcoal/5"
-                  >
-                    Ver Puntos de Venta (Mapa)
-                  </a>
+                  {SHOW_STORE_LOCATOR ? (
+                    <a
+                      id={`btn-donde-comprar-${featuredBrand.id}`}
+                      href="#donde-encontrarnos"
+                      className="inline-flex items-center justify-center px-6 py-4 border border-charcoal/25 text-graphite text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-charcoal hover:bg-charcoal/5"
+                    >
+                      Ver Puntos de Venta (Mapa)
+                    </a>
+                  ) : (
+                    <button
+                      id={`btn-comercial-${featuredBrand.id}`}
+                      type="button"
+                      onClick={() => onInquireBrand(featuredBrand)}
+                      className="inline-flex items-center justify-center px-6 py-4 border border-charcoal/25 text-graphite text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-charcoal hover:bg-charcoal/5"
+                    >
+                      Dónde comprar / Distribución
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

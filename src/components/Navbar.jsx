@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import BrandLogo from './BrandLogo'
+import { SHOW_STORE_LOCATOR } from '../data/storeLocations'
 
 const NAV_LINKS = [
   { id: 'nav-link-la-casa', label: 'La Casa', href: '#la-casa' },
   { id: 'nav-link-marcas', label: 'Nuestras Marcas', href: '#nuestras-marcas' },
-  { id: 'nav-link-donde', label: 'Dónde Encontrarnos', href: '#donde-encontrarnos' },
+  ...(SHOW_STORE_LOCATOR
+    ? [{ id: 'nav-link-donde', label: 'Dónde Encontrarnos', href: '#donde-encontrarnos' }]
+    : []),
   { id: 'nav-link-oficio', label: 'Oficio y Origen', href: '#oficio-y-origen' },
   { id: 'nav-link-contacto', label: 'Contacto', href: '#contacto' },
 ]

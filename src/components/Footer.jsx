@@ -1,5 +1,6 @@
 import BrandLogo from './BrandLogo'
 import { brands } from '../data/brands'
+import { SHOW_STORE_LOCATOR } from '../data/storeLocations'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -47,11 +48,13 @@ export default function Footer({ onSelectBrand }) {
                   Nuestras Marcas
                 </a>
               </li>
-              <li>
-                <a href="#donde-encontrarnos" className="hover:text-amber-gold transition-colors">
-                  Dónde Encontrarnos
-                </a>
-              </li>
+              {SHOW_STORE_LOCATOR && (
+                <li>
+                  <a href="#donde-encontrarnos" className="hover:text-amber-gold transition-colors">
+                    Dónde Encontrarnos
+                  </a>
+                </li>
+              )}
               <li>
                 <a href="#oficio-y-origen" className="hover:text-amber-gold transition-colors">
                   Oficio y Origen

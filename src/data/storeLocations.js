@@ -20,6 +20,13 @@
  * - coordinatesLabel: coordenadas editoriales decorativas
  */
 
+/**
+ * Cambia `SHOW_STORE_LOCATOR` a `true` cuando tengas puntos de venta activos
+ * para volver a mostrar automáticamente la sección "¿Dónde Encontrarnos?" con
+ * Google Maps y sus enlaces en el Navbar, Footer y ficha de Pupuya.
+ */
+export const SHOW_STORE_LOCATOR = false
+
 export const STORE_CHANNELS = [
   'Todos',
   'Botillerías & Tiendas',

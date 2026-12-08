@@ -10,6 +10,7 @@ import CraftVisionSection from './components/CraftVisionSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import { useScrollReveal } from './hooks/useScrollReveal'
+import { SHOW_STORE_LOCATOR } from './data/storeLocations'
 
 export default function App() {
   const [selectedBrand, setSelectedBrand] = useState(null)
@@ -59,10 +60,13 @@ export default function App() {
         <HouseSection />
 
         {/* 5. Nuestras Marcas — Portafolio escalable con filtro y ficha Pupuya */}
-        <BrandsSection onSelectBrand={setSelectedBrand} />
+        <BrandsSection
+          onSelectBrand={setSelectedBrand}
+          onInquireBrand={handleInquireBrand}
+        />
 
-        {/* 6. Dónde Encontrarnos — Mapa interactivo de Google Maps y Puntos de Venta */}
-        <StoreLocatorSection />
+        {/* 6. Dónde Encontrarnos — Oculto temporalmente mientras SHOW_STORE_LOCATOR === false */}
+        {SHOW_STORE_LOCATOR && <StoreLocatorSection />}
 
         {/* 7. Oficio y Futuro — Laboratorio vivo de sabores */}
         <CraftVisionSection />
@@ -83,7 +87,7 @@ export default function App() {
         brand={selectedBrand}
         onClose={handleCloseModal}
         onInquire={handleInquireBrand}
-        onLocateStores={handleLocateStores}
+        onLocateStores={SHOW_STORE_LOCATOR ? handleLocateStores : undefined}
       />
     </div>
   )
