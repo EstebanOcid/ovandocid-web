@@ -32,33 +32,76 @@ jobs:
           npm ci
           npm run build
 
-      - name: Build o copiar sub-sitio Pupuya (/pupuya)
+      - name: Build o publicar sub-sitio Pupuya en /Pupuya y /pupuya
         run: |
-          if [ -f "pupuya/package.json" ]; then
-            echo "Compilando aplicación Pupuya para /pupuya/..."
-            if [ -f "pupuya/package-lock.json" ]; then
-              npm --prefix pupuya ci
+          PUP_DIR=""
+          if [ -d "Pupuya" ] && { [ -f "Pupuya/package.json" ] || [ -f "Pupuya/index.html" ]; }; then
+            PUP_DIR="Pupuya"
+          elif [ -d "pupuya" ] && { [ -f "pupuya/package.json" ] || [ -f "pupuya/index.html" ]; }; then
+            PUP_DIR="pupuya"
+          fi
+
+          mkdir -p dist/Pupuya dist/pupuya
+
+          if [ -n "$PUP_DIR" ] && [ -f "$PUP_DIR/package.json" ]; then
+            echo "Compilando aplicación Pupuya desde $PUP_DIR/..."
+            if [ -f "$PUP_DIR/package-lock.json" ]; then
+              npm --prefix "$PUP_DIR" ci
             else
-              npm --prefix pupuya install
+              npm --prefix "$PUP_DIR" install
             fi
-            npm --prefix pupuya run build -- --base=/pupuya/
-            mkdir -p dist/pupuya
-            if [ -d "pupuya/dist" ]; then
-              cp -r pupuya/dist/* dist/pupuya/
-            elif [ -d "pupuya/build" ]; then
-              cp -r pupuya/build/* dist/pupuya/
-            elif [ -d "pupuya/out" ]; then
-              cp -r pupuya/out/* dist/pupuya/
+            npm --prefix "$PUP_DIR" run build -- --base=./
+            if [ -d "$PUP_DIR/dist" ]; then
+              cp -r "$PUP_DIR"/dist/* dist/Pupuya/
+            elif [ -d "$PUP_DIR/build" ]; then
+              cp -r "$PUP_DIR"/build/* dist/Pupuya/
+            elif [ -d "$PUP_DIR/out" ]; then
+              cp -r "$PUP_DIR"/out/* dist/Pupuya/
             fi
-            if [ -f "dist/pupuya/index.html" ] && [ ! -f "dist/pupuya/404.html" ]; then
+            cp -r dist/Pupuya/* dist/pupuya/
+            if [ -f "dist/Pupuya/index.html" ] && [ ! -f "dist/Pupuya/404.html" ]; then
+              cp dist/Pupuya/index.html dist/Pupuya/404.html
               cp dist/pupuya/index.html dist/pupuya/404.html
             fi
-          elif [ -f "pupuya/index.html" ]; then
-            echo "Copiando sitio estático Pupuya en /pupuya/..."
-            mkdir -p dist/pupuya
-            cp -r pupuya/* dist/pupuya/
+          elif [ -n "$PUP_DIR" ] && [ -f "$PUP_DIR/index.html" ]; then
+            echo "Copiando sitio estático Pupuya desde $PUP_DIR/..."
+            cp -r "$PUP_DIR"/* dist/Pupuya/
+            cp -r "$PUP_DIR"/* dist/pupuya/
           else
-            echo "Carpeta pupuya/ aún sin aplicación web; publicando solo raíz (/)."
+            echo "Generando portada puente temporal en /Pupuya mientras se sube la web desde la otra conversación..."
+            cat << 'EOF' > dist/Pupuya/index.html
+          <!doctype html>
+          <html lang="es">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>PUPUYA — Licor de Huesillo | Casa Ovando Cid</title>
+              <link rel="preconnect" href="https://fonts.googleapis.com" />
+              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+              <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+              <style>
+                body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #121212; color: #F8F7F4; font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+                .card { max-width: 520px; border: 1px solid rgba(197,155,95,0.3); padding: 48px 36px; background: #181715; }
+                .logo { height: 72px; width: auto; margin-bottom: 24px; }
+                .kicker { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C59B5F; margin-bottom: 16px; }
+                h1 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 36px; margin: 0 0 16px; line-height: 1.15; }
+                p { font-size: 14px; line-height: 1.7; color: rgba(248,247,244,0.72); font-weight: 300; margin: 0 0 32px; }
+                a { display: inline-block; padding: 14px 28px; background: #C59B5F; color: #121212; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+                a:hover { background: #B87333; color: #F8F7F4; }
+              </style>
+            </head>
+            <body>
+              <div class="card">
+                <img class="logo" src="../assets/logo-pupuya-light.png" alt="Pupuya" />
+                <div class="kicker">Casa Ovando Cid · Chile</div>
+                <h1>Sitio Oficial de <em>Pupuya</em></h1>
+                <p>Estamos preparando la experiencia digital dedicada de Pupuya — Aperitivo &amp; Licor de Huesillo.</p>
+                <a href="/">Volver a Casa Ovando Cid</a>
+              </div>
+            </body>
+          </html>
+          EOF
+            cp dist/Pupuya/index.html dist/pupuya/index.html
           fi
 
       - name: Setup GitHub Pages

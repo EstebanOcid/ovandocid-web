@@ -39,6 +39,8 @@ export const brands = [
     abv: '20° G.L.',
     volume: '750 cc',
     origin: 'Chile',
+    websiteUrl: '/Pupuya/',
+    websiteLabel: 'Visitar Web',
     image: './assets/pupuya-bottle-peaches.jpg',
     secondaryImage: './assets/pupuya-coastal-sunset.jpg',
     brandLogo: './assets/logo-pupuya-dark.png',

@@ -204,19 +204,29 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                 </div>
 
                 {/* Botones de acción */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
                   <button
                     id={`btn-conocer-${featuredBrand.id}`}
                     type="button"
                     onClick={() => onSelectBrand(featuredBrand)}
-                    className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-charcoal text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-copper focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+                    className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-charcoal text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-obsidian-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                   >
                     <span>Conocer Pupuya</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      strokeWidth={1.75}
-                    />
                   </button>
+
+                  {featuredBrand.websiteUrl && (
+                    <a
+                      id={`btn-visitar-web-${featuredBrand.id}`}
+                      href={featuredBrand.websiteUrl}
+                      className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-copper text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-copper-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+                    >
+                      <span>{featuredBrand.websiteLabel || 'Visitar Web'}</span>
+                      <ArrowUpRight
+                        className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        strokeWidth={1.75}
+                      />
+                    </a>
+                  )}
 
                   {SHOW_STORE_LOCATOR ? (
                     <a
@@ -233,7 +243,7 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                       onClick={() => onInquireBrand(featuredBrand)}
                       className="inline-flex items-center justify-center px-6 py-4 border border-charcoal/25 text-graphite text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-charcoal hover:bg-charcoal/5"
                     >
-                      Dónde comprar / Distribución
+                      Distribución
                     </button>
                   )}
                 </div>

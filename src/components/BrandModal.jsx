@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { X, Wine, FileText, Utensils, ArrowRight, CheckCircle2, MapPin } from 'lucide-react'
+import { X, Wine, FileText, Utensils, ArrowRight, ArrowUpRight, CheckCircle2, MapPin } from 'lucide-react'
 
 export default function BrandModal({ brand, onClose, onInquire, onLocateStores }) {
   const [activeImageIdx, setActiveImageIdx] = useState(0)
@@ -334,13 +334,13 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
               )}
             </div>
 
-            {/* CTA Comercial / Dónde comprar */}
+            {/* CTA Web Oficial + Contacto Comercial */}
             <div
               className={`pt-6 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 isAvailable ? 'border-charcoal/12' : 'border-bone/15'
               }`}
             >
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full justify-end">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full justify-end">
                 {isAvailable && onLocateStores && (
                   <button
                     id="modal-cta-ver-mapa"
@@ -357,22 +357,40 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                   id="modal-cta-comprar-contacto"
                   type="button"
                   onClick={() => onInquire(brand)}
-                  className={`group inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 shrink-0 ${
-                    isAvailable
-                      ? 'bg-copper text-bone hover:bg-charcoal'
-                      : 'bg-amber-gold text-charcoal hover:bg-copper hover:text-bone'
+                  className={`group inline-flex items-center justify-center gap-2.5 px-6 py-4 text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 shrink-0 ${
+                    brand.websiteUrl
+                      ? 'border border-charcoal/25 text-graphite hover:border-charcoal hover:bg-charcoal hover:text-bone'
+                      : isAvailable
+                        ? 'bg-copper text-bone hover:bg-charcoal'
+                        : 'bg-amber-gold text-charcoal hover:bg-copper hover:text-bone'
                   }`}
                 >
                   <span>
                     {isAvailable
-                      ? 'Contacto Comercial / Compra Directa'
+                      ? 'Contacto Comercial'
                       : 'Solicitar Información de Lanzamiento'}
                   </span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                    strokeWidth={1.75}
-                  />
+                  {!brand.websiteUrl && (
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                      strokeWidth={1.75}
+                    />
+                  )}
                 </button>
+
+                {brand.websiteUrl && (
+                  <a
+                    id="modal-cta-visitar-web"
+                    href={brand.websiteUrl}
+                    className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-copper text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-charcoal shrink-0"
+                  >
+                    <span>{brand.websiteLabel || 'Visitar Web'}</span>
+                    <ArrowUpRight
+                      className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={1.75}
+                    />
+                  </a>
+                )}
               </div>
             </div>
           </div>
