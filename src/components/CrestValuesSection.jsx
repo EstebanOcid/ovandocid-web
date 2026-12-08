@@ -45,7 +45,6 @@ export default function CrestValuesSection() {
   const displayedId = hoveredId || pinnedId
   const activeConcept =
     CREST_VALUES.find((item) => item.id === displayedId) || CREST_VALUES[0]
-  const isPinnedActive = activeConcept.id === pinnedId
 
   return (
     <section
@@ -268,44 +267,60 @@ export default function CrestValuesSection() {
               })}
             </div>
 
-            {/* Tarjeta editorial estable en altura para transición fluida al pasar el mouse */}
-            <article
+            {/* Contenedor de altura 100% fija mediante superposición CSS Grid (toma siempre el alto del texto más extenso sin mover un solo píxel) */}
+            <div
               id="crest-active-definition"
               aria-live="polite"
-              className="relative border border-amber-gold/30 bg-obsidian p-7 sm:p-10 shadow-2xl min-h-[270px] flex flex-col justify-between transition-colors duration-300"
+              className="grid grid-cols-1 grid-rows-1 border border-amber-gold/30 bg-obsidian shadow-2xl"
             >
-              <div>
-                <span className="pointer-events-none absolute top-3 right-4 font-serif italic text-5xl sm:text-6xl text-amber-gold/15 select-none">
-                  {activeConcept.number}
-                </span>
+              {CREST_VALUES.map((concept) => {
+                const isCurrent = concept.id === activeConcept.id
+                const isConceptPinned = concept.id === pinnedId
+                return (
+                  <article
+                    key={concept.id}
+                    aria-hidden={!isCurrent}
+                    className={`col-start-1 row-start-1 relative p-7 sm:p-10 flex flex-col justify-between transition-opacity duration-200 ease-out ${
+                      isCurrent
+                        ? 'opacity-100 z-10 pointer-events-auto'
+                        : 'opacity-0 z-0 pointer-events-none select-none'
+                    }`}
+                  >
+                    <div>
+                      <span className="pointer-events-none absolute top-3 right-4 font-serif italic text-5xl sm:text-6xl text-amber-gold/15 select-none">
+                        {concept.number}
+                      </span>
 
-                <div className="flex flex-wrap items-center gap-3 mb-2 pr-14">
-                  <p className="text-[11px] uppercase tracking-editorial text-amber-gold font-semibold">
-                    {activeConcept.subtitle}
-                  </p>
-                  <span className="text-[10px] uppercase tracking-widest text-bone/40">
-                    {isPinnedActive ? '· Fijado' : '· Haz clic para fijar'}
-                  </span>
-                </div>
+                      <div className="flex flex-wrap items-center gap-3 mb-2 pr-14">
+                        <p className="text-[11px] uppercase tracking-editorial text-amber-gold font-semibold">
+                          {concept.subtitle}
+                        </p>
+                        <span className="text-[10px] uppercase tracking-widest text-bone/40">
+                          {isConceptPinned ? '· Fijado' : '· Haz clic para fijar'}
+                        </span>
+                      </div>
 
-                <h3 className="font-serif text-3xl sm:text-4xl text-bone mb-5">
-                  {activeConcept.name}
-                </h3>
+                      <h3 className="font-serif text-3xl sm:text-4xl text-bone mb-5">
+                        {concept.name}
+                      </h3>
 
-                <p className="text-base sm:text-[1.05rem] text-bone/85 font-light leading-[1.8] mb-7">
-                  {activeConcept.definition}
-                </p>
-              </div>
+                      <p className="text-base sm:text-[1.05rem] text-bone/85 font-light leading-[1.8] mb-7">
+                        {concept.definition}
+                      </p>
+                    </div>
 
-              <div className="pt-5 border-t border-bone/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-[10px] uppercase tracking-editorial text-amber-gold/80">
-                  Compromiso en Bodega
-                </span>
-                <span className="text-xs sm:text-sm text-bone/70 italic font-serif">
-                  “{activeConcept.commitment}”
-                </span>
-              </div>
-            </article>
+                    <div className="pt-5 border-t border-bone/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <span className="text-[10px] uppercase tracking-editorial text-amber-gold/80">
+                        Compromiso en Bodega
+                      </span>
+                      <span className="text-xs sm:text-sm text-bone/70 italic font-serif">
+                        “{concept.commitment}”
+                      </span>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>
