@@ -250,6 +250,53 @@ export const HOUSE_PILLARS = [
   },
 ]
 
+export const CREST_VALUES = [
+  {
+    id: 'respeto',
+    number: '01',
+    name: 'Respeto',
+    subtitle: 'Honestidad con el origen y la materia prima',
+    definition:
+      'Trabajamos y cuidamos el origen de la materia prima, privilegiando los sabores honestos y naturales, sin artificios, esencias sintéticas ni atajos. Respetamos los ciclos de la tierra, la nobleza de cada fruto, grano y botánico seleccionado, y la identidad territorial de Navidad, Chile, donde nace nuestra casa.',
+    commitment: 'Ingredientes reales, procesos limpios y expresión fiel del origen en cada botella.',
+    startAngle: 136,
+    endAngle: 176,
+  },
+  {
+    id: 'innovacion',
+    number: '02',
+    name: 'Innovación',
+    subtitle: 'Mirada creativa desde nuestra tradición',
+    definition:
+      'Reinterpretamos sabores con memoria chilena desde una perspectiva contemporánea y gastronómica. Innovar, para Casa Ovando Cid, no es disfrazar el ingrediente, sino explorar nuevas maceraciones, fermentaciones de autor y métodos de crianza que den vida a licores y cervezas con carácter propio.',
+    commitment: 'Recetas originales de autor y diálogo constante entre licorería y cervecería.',
+    startAngle: 200,
+    endAngle: 253,
+  },
+  {
+    id: 'paciencia',
+    number: '03',
+    name: 'Paciencia',
+    subtitle: 'El tiempo como ingrediente irremplazable',
+    definition:
+      'Entendemos que la verdadera complejidad aromática nunca se fuerza. Custodiamos en silencio cada extracción natural, cada fermentación lenta y cada etapa de reposo y maduración en bodega y barricas de roble, esperando el instante exacto en que cada creación alcanza plenitud y equilibrio.',
+    commitment: 'Fermentaciones sin prisa, reposo prolongado y maduración cuidada en bodega.',
+    startAngle: 287,
+    endAngle: 338,
+  },
+  {
+    id: 'constancia',
+    number: '04',
+    name: 'Constancia',
+    subtitle: 'Rigor y oficio en cada pequeño lote',
+    definition:
+      'El prestigio de una casa productora se construye día a día. La constancia guía la disciplina técnica de nuestra bodega, la precisión en cada proceso y el cuidado lote tras lote, asegurando que toda botella que lleva el emblema de Ovando Cid mantenga intacta nuestra promesa de calidad.',
+    commitment: 'Disciplina diaria en bodega, trazabilidad por lote y excelencia intransable.',
+    startAngle: -5,
+    endAngle: 47,
+  },
+]
+
 export const CONTACT_INQUIRY_TYPES = [
   'Bar / Restaurante / Hotel (Canal On-Trade)',
   'Botillería / Tienda Especializada (Canal Off-Trade)',

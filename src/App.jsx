@@ -3,6 +3,7 @@ import AgeGateModal from './components/AgeGateModal'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import HouseSection from './components/HouseSection'
+import CrestValuesSection from './components/CrestValuesSection'
 import BrandsSection from './components/BrandsSection'
 import BrandModal from './components/BrandModal'
 import StoreLocatorSection from './components/StoreLocatorSection'
@@ -58,6 +59,9 @@ export default function App() {
 
         {/* 4. La Casa — Quiénes somos y 3 pilares numerados */}
         <HouseSection />
+
+        {/* 4B. El Emblema Original — Conceptos interactivos: Respeto, Innovación, Paciencia y Constancia */}
+        <CrestValuesSection />
 
         {/* 5. Nuestras Marcas — Portafolio escalable con filtro y ficha Pupuya */}
         <BrandsSection
