@@ -105,9 +105,24 @@ export default function ContactSection({ preselectedBrand }) {
                   <p className="text-[11px] uppercase tracking-editorial text-graphite-muted mb-1">
                     Atención Horeca &amp; Pedidos
                   </p>
-                  <p className="text-base text-graphite font-medium">+56 9 8420 1900</p>
+                  <a
+                    id="contact-phone-link"
+                    href="tel:+56962375570"
+                    className="text-base text-graphite font-medium hover:text-copper transition-colors"
+                  >
+                    +56 9 6237 5570
+                  </a>
                   <p className="text-xs text-graphite-muted font-light mt-0.5">
-                    Lunes a viernes · 09:30 a 18:30 hrs
+                    <a
+                      id="contact-whatsapp-link"
+                      href="https://wa.me/56962375570"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-copper hover:underline font-normal"
+                    >
+                      Escribir por WhatsApp
+                    </a>{' '}
+                    · Lunes a viernes · 09:30 a 18:30 hrs
                   </p>
                 </div>
               </div>

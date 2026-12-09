@@ -142,14 +142,20 @@ export default function Navbar() {
         </div>
 
         <div className="space-y-6 border-t border-bone/10 pt-6">
-          <div>
+          <div className="space-y-1">
             <p className="text-[11px] uppercase tracking-widest text-bone/50 mb-1">
               Consultas Comerciales &amp; Distribución
             </p>
             <a
+              href="tel:+56962375570"
+              className="block text-sm text-bone hover:text-amber-gold transition-colors"
+            >
+              +56 9 6237 5570
+            </a>
+            <a
               href="#contacto"
               onClick={closeMobile}
-              className="text-sm text-amber-gold hover:underline"
+              className="block text-sm text-amber-gold hover:underline"
             >
               comercial@ovandocid.cl
             </a>

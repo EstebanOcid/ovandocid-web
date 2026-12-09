@@ -22,9 +22,17 @@ export default function Footer({ onSelectBrand }) {
               Casa productora independiente de licores de autor y cervezas de guarda. Fermentación,
               reposo, maduración en bodega e ingredientes nobles con identidad chilena.
             </p>
-            <p className="text-[11px] uppercase tracking-editorial text-amber-gold/85">
-              Chile · Casa Matriz
-            </p>
+            <div className="space-y-1">
+              <p className="text-[11px] uppercase tracking-editorial text-amber-gold/85">
+                Navidad, Chile · Casa Matriz
+              </p>
+              <a
+                href="tel:+56962375570"
+                className="inline-block text-xs text-bone/70 hover:text-amber-gold transition-colors"
+              >
+                +56 9 6237 5570
+              </a>
+            </div>
           </div>
 
           {/* Enlaces rápidos */}
