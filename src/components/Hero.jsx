@@ -1,37 +1,38 @@
 import { useState, useEffect } from 'react'
 import { ArrowDown, ArrowRight } from 'lucide-react'
+import { useLanguage } from '../i18n/LanguageContext'
 
-const HERO_CHAPTERS = [
+const HERO_MEDIA = [
   {
     id: '01',
-    label: 'Maestría & Carácter',
     src: './assets/hero-goblet-chiaroscuro.jpg',
-    alt: 'Copa oficial grabada con el emblema Ovando Cid en claroscuro de bodega',
     objectPosition: 'object-center',
   },
   {
     id: '02',
-    label: 'Guarda & Silencio',
     src: './assets/craft-barrel-airlock.jpg',
-    alt: 'Fermentación y guarda lenta en barrica de roble de Casa Ovando Cid',
     objectPosition: 'object-[center_42%]',
   },
   {
     id: '03',
-    label: 'Licores con Origen',
     src: './assets/pupuya-coastal-sunset.jpg',
-    alt: 'Pupuya Licor de Huesillo frente al atardecer de la costa chilena',
     objectPosition: 'object-[center_52%]',
   },
 ]
 
 export default function Hero() {
+  const { t } = useLanguage()
   const [activeSlide, setActiveSlide] = useState(0)
   const [scrollY, setScrollY] = useState(0)
 
+  const chapters = HERO_MEDIA.map((media, idx) => ({
+    ...media,
+    ...(t.hero.chapters[idx] || {}),
+  }))
+
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_CHAPTERS.length)
+      setActiveSlide((prev) => (prev + 1) % HERO_MEDIA.length)
     }, 6800)
     return () => clearInterval(timer)
   }, [])
@@ -46,13 +47,12 @@ export default function Hero() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Parallax sutil y controlado
   const parallaxOffset = Math.min(scrollY * 0.24, 150)
 
   return (
     <section
       id="inicio"
-      aria-label="Portada Casa Ovando Cid"
+      aria-label={t.hero.sectionAria}
       className="relative min-h-screen w-full overflow-hidden bg-charcoal text-bone flex flex-col justify-between"
     >
       {/* Fotografías atmosféricas del proyecto con parallax sutil */}
@@ -60,7 +60,7 @@ export default function Hero() {
         className="absolute inset-0 will-change-transform"
         style={{ transform: `translate3d(0, ${parallaxOffset}px, 0)` }}
       >
-        {HERO_CHAPTERS.map((chapter, index) => {
+        {chapters.map((chapter, index) => {
           const isActive = index === activeSlide
           return (
             <div
@@ -94,20 +94,20 @@ export default function Hero() {
           <div className="flex items-center gap-4 mb-7">
             <span className="h-px w-10 bg-amber-gold" />
             <p className="text-[11px] sm:text-xs uppercase tracking-editorial text-amber-gold font-medium">
-              Casa Productora · Chile
+              {t.hero.kicker}
             </p>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-bone leading-[1.06] mb-7">
-            El arte de madurar{' '}
-            <span className="italic text-amber-gold">origen</span> y{' '}
-            <span className="italic">carácter.</span>
+            {t.hero.titleStart}{' '}
+            <span className="italic text-amber-gold">{t.hero.titleOrigin}</span>{' '}
+            {t.hero.titleConjunction}{' '}
+            <span className="italic">{t.hero.titleCharacter}</span>
           </h1>
 
           <p className="text-base sm:text-lg text-bone/80 font-light leading-relaxed max-w-xl mb-10">
-            <strong className="font-medium text-bone">Ovando Cid</strong> es una casa independiente
-            dedicada a la elaboración de licores de autor y cervezas con identidad territorial.
-            Fermentación, reposo paciente y maduración de bodega en cada copa.
+            <strong className="font-medium text-bone">{t.hero.subtitleBrand}</strong>{' '}
+            {t.hero.subtitleRest}
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6">
@@ -116,7 +116,7 @@ export default function Hero() {
               href="#nuestras-marcas"
               className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-amber-gold text-charcoal text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-copper hover:text-bone focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-gold"
             >
-              <span>Explorar el Portafolio</span>
+              <span>{t.hero.ctaPortfolio}</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                 strokeWidth={1.75}
@@ -128,7 +128,7 @@ export default function Hero() {
               href="#la-casa"
               className="inline-flex items-center justify-center gap-2 px-7 py-4 border border-bone/30 text-bone text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-bone hover:bg-bone/10"
             >
-              <span>Conocer La Casa</span>
+              <span>{t.hero.ctaHouse}</span>
             </a>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-12 pb-8 sm:pb-10">
         <div className="border-t border-bone/15 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="flex flex-wrap items-center gap-x-5 sm:gap-x-8 gap-y-2">
-            {HERO_CHAPTERS.map((chapter, index) => {
+            {chapters.map((chapter, index) => {
               const isActive = index === activeSlide
               return (
                 <button
@@ -172,10 +172,10 @@ export default function Hero() {
 
           <a
             href="#la-casa"
-            aria-label="Desplazarse hacia La Casa"
+            aria-label={t.hero.scrollAria}
             className="hidden sm:inline-flex items-center gap-2.5 text-[11px] uppercase tracking-editorial text-bone/65 hover:text-amber-gold transition-colors"
           >
-            <span>Descubrir</span>
+            <span>{t.hero.discover}</span>
             <ArrowDown className="w-3.5 h-3.5 animate-bounce" strokeWidth={1.5} />
           </a>
         </div>

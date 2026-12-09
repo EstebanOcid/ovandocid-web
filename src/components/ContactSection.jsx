@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Mail, MapPin, ArrowUpRight, CheckCircle2, Phone } from 'lucide-react'
-import { brands, CONTACT_INQUIRY_TYPES } from '../data/brands'
+import { useLanguage } from '../i18n/LanguageContext'
 
 function InstagramIcon({ className = 'w-3.5 h-3.5' }) {
   return (
@@ -22,32 +22,43 @@ function InstagramIcon({ className = 'w-3.5 h-3.5' }) {
 }
 
 export default function ContactSection({ preselectedBrand }) {
+  const { t, localizedBrands } = useLanguage()
+
   const [formData, setFormData] = useState(() => ({
     name: '',
     company: '',
     email: '',
     phone: '',
-    inquiryType: preselectedBrand
+    inquiryTypeIndex: preselectedBrand
       ? preselectedBrand.status === 'available'
-        ? 'Compra Directa — Pupuya'
-        : 'Bar / Restaurante / Hotel (Canal On-Trade)'
-      : CONTACT_INQUIRY_TYPES[0],
-    brandInterest: preselectedBrand
-      ? `${preselectedBrand.name} — ${preselectedBrand.subtitle}`
-      : 'Portafolio Completo Ovando Cid',
+        ? 3
+        : 0
+      : 0,
+    brandId: preselectedBrand ? preselectedBrand.id : 'all',
     message: '',
   }))
   const [submitted, setSubmitted] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === 'inquiryTypeIndex' ? Number(value) : value,
+    }))
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
     setSubmitted(true)
   }
+
+  const selectedBrandLabel =
+    formData.brandId === 'all'
+      ? t.contact.fullPortfolioOption
+      : (() => {
+          const b = localizedBrands.find((item) => item.id === formData.brandId)
+          return b ? `${b.name} — ${b.subtitle}` : t.contact.fullPortfolioOption
+        })()
 
   return (
     <section
@@ -62,7 +73,7 @@ export default function ContactSection({ preselectedBrand }) {
             <div className="flex items-center gap-4 mb-6">
               <span className="h-px w-10 bg-copper" />
               <p className="text-xs uppercase tracking-editorial text-copper font-medium">
-                Contacto &amp; Distribución
+                {t.contact.kicker}
               </p>
             </div>
 
@@ -70,13 +81,13 @@ export default function ContactSection({ preselectedBrand }) {
               id="contacto-heading"
               className="font-serif text-3xl sm:text-5xl font-normal text-graphite leading-[1.12] mb-6"
             >
-              Conversemos sobre <span className="italic text-copper">distribución</span>, barras y
-              colaboraciones.
+              {t.contact.titleStart}{' '}
+              <span className="italic text-copper">{t.contact.titleHighlight}</span>
+              {t.contact.titleEnd}
             </h2>
 
             <p className="text-sm sm:text-base text-graphite-muted font-light leading-relaxed mb-10">
-              Atendemos directamente consultas comerciales de bares, restaurantes, hoteles,
-              botillerías especializadas, distribuidores regionales y medios de prensa gastronómica.
+              {t.contact.intro}
             </p>
 
             {/* Tarjetas sobrias de contacto directo */}
@@ -85,7 +96,7 @@ export default function ContactSection({ preselectedBrand }) {
                 <Mail className="w-4 h-4 text-copper mt-1 shrink-0" strokeWidth={1.6} />
                 <div>
                   <p className="text-[11px] uppercase tracking-editorial text-graphite-muted mb-1">
-                    Dirección Comercial &amp; Ventas
+                    {t.contact.salesLabel}
                   </p>
                   <a
                     href="mailto:comercial@ovandocid.cl"
@@ -94,7 +105,7 @@ export default function ContactSection({ preselectedBrand }) {
                     comercial@ovandocid.cl
                   </a>
                   <p className="text-xs text-graphite-muted font-light mt-0.5">
-                    Prensa &amp; RR.PP.: prensa@ovandocid.cl
+                    {t.contact.pressPrefix} prensa@ovandocid.cl
                   </p>
                 </div>
               </div>
@@ -103,7 +114,7 @@ export default function ContactSection({ preselectedBrand }) {
                 <Phone className="w-4 h-4 text-copper mt-1 shrink-0" strokeWidth={1.6} />
                 <div>
                   <p className="text-[11px] uppercase tracking-editorial text-graphite-muted mb-1">
-                    Atención Horeca &amp; Pedidos
+                    {t.contact.horecaLabel}
                   </p>
                   <a
                     id="contact-phone-link"
@@ -120,9 +131,9 @@ export default function ContactSection({ preselectedBrand }) {
                       rel="noreferrer"
                       className="text-copper hover:underline font-normal"
                     >
-                      Escribir por WhatsApp
+                      {t.contact.whatsappCta}
                     </a>{' '}
-                    · Lunes a viernes · 09:30 a 18:30 hrs
+                    · {t.contact.schedule}
                   </p>
                 </div>
               </div>
@@ -131,11 +142,13 @@ export default function ContactSection({ preselectedBrand }) {
                 <MapPin className="w-4 h-4 text-copper mt-1 shrink-0" strokeWidth={1.6} />
                 <div>
                   <p className="text-[11px] uppercase tracking-editorial text-graphite-muted mb-1">
-                    Origen &amp; Despacho
+                    {t.contact.originLabel}
                   </p>
-                  <p className="text-base text-graphite font-medium">Chile</p>
+                  <p className="text-base text-graphite font-medium">
+                    {t.contact.originCountry}
+                  </p>
                   <p className="text-xs text-graphite-muted font-light mt-0.5">
-                    Distribución nacional a cuentas seleccionadas On-Trade y Off-Trade
+                    {t.contact.originDetail}
                   </p>
                 </div>
               </div>
@@ -144,12 +157,12 @@ export default function ContactSection({ preselectedBrand }) {
             {/* Redes Sociales */}
             <div className="mt-10 pt-8 border-t border-charcoal/12">
               <p className="text-[11px] uppercase tracking-editorial text-graphite-muted mb-4">
-                Canales Oficiales
+                {t.contact.officialChannels}
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   id="social-instagram-ovando"
-                  href="https://instagram.com"
+                  href="https://instagram.com/ovandocid"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 border border-charcoal/20 text-xs uppercase tracking-widest text-graphite hover:border-copper hover:text-copper transition-colors"
@@ -185,17 +198,17 @@ export default function ContactSection({ preselectedBrand }) {
                     <CheckCircle2 className="w-6 h-6" strokeWidth={1.5} />
                   </div>
                   <p className="text-xs uppercase tracking-editorial text-copper font-semibold">
-                    Solicitud Recibida
+                    {t.contact.successKicker}
                   </p>
                   <h3 className="font-serif text-3xl text-graphite">
-                    Gracias por contactar a Casa Ovando Cid.
+                    {t.contact.successTitle}
                   </h3>
                   <p className="text-sm text-graphite-muted font-light leading-relaxed">
-                    Hemos registrado tu consulta sobre{' '}
-                    <strong className="font-medium text-graphite">{formData.brandInterest}</strong>.
-                    Nuestro equipo comercial responderá a{' '}
-                    <span className="underline">{formData.email}</span> dentro de las próximas 24 a
-                    48 horas hábiles.
+                    {t.contact.successBodyStart}{' '}
+                    <strong className="font-medium text-graphite">{selectedBrandLabel}</strong>.{' '}
+                    {t.contact.successBodyMid}{' '}
+                    <span className="underline">{formData.email}</span>{' '}
+                    {t.contact.successBodyEnd}
                   </p>
                   <button
                     id="contact-reset-btn"
@@ -206,17 +219,17 @@ export default function ContactSection({ preselectedBrand }) {
                     }}
                     className="mt-4 inline-flex items-center justify-center px-6 py-3 border border-charcoal/25 text-xs uppercase tracking-wideplus text-graphite hover:bg-charcoal hover:text-bone transition-colors"
                   >
-                    Enviar otra consulta
+                    {t.contact.sendAnotherBtn}
                   </button>
                 </div>
               ) : (
                 <form id="commercial-contact-form" onSubmit={handleSubmit} className="space-y-6">
                   <div className="border-b border-charcoal/10 pb-4 mb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h3 className="font-serif text-2xl text-graphite">
-                      Formulario Comercial &amp; Prensa
+                      {t.contact.formTitle}
                     </h3>
                     <span className="text-[11px] uppercase tracking-widest text-graphite-muted">
-                      Respuesta personalizada
+                      {t.contact.formBadge}
                     </span>
                   </div>
 
@@ -226,7 +239,7 @@ export default function ContactSection({ preselectedBrand }) {
                         htmlFor="contact-name"
                         className="block text-[11px] uppercase tracking-widest text-graphite mb-2 font-medium"
                       >
-                        Nombre y Apellido *
+                        {t.contact.nameLabel}
                       </label>
                       <input
                         id="contact-name"
@@ -235,7 +248,7 @@ export default function ContactSection({ preselectedBrand }) {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="Ej. Martín Rojas"
+                        placeholder={t.contact.namePlaceholder}
                         className="w-full bg-bone border border-charcoal/20 px-4 py-3 text-sm text-graphite placeholder:text-graphite-muted/45 focus:outline-none focus:border-copper transition-colors"
                       />
                     </div>
@@ -245,7 +258,7 @@ export default function ContactSection({ preselectedBrand }) {
                         htmlFor="contact-company"
                         className="block text-[11px] uppercase tracking-widest text-graphite mb-2 font-medium"
                       >
-                        Bar / Empresa / Medio
+                        {t.contact.companyLabel}
                       </label>
                       <input
                         id="contact-company"
@@ -253,7 +266,7 @@ export default function ContactSection({ preselectedBrand }) {
                         type="text"
                         value={formData.company}
                         onChange={handleChange}
-                        placeholder="Nombre del establecimiento (opcional)"
+                        placeholder={t.contact.companyPlaceholder}
                         className="w-full bg-bone border border-charcoal/20 px-4 py-3 text-sm text-graphite placeholder:text-graphite-muted/45 focus:outline-none focus:border-copper transition-colors"
                       />
                     </div>
@@ -265,7 +278,7 @@ export default function ContactSection({ preselectedBrand }) {
                         htmlFor="contact-email"
                         className="block text-[11px] uppercase tracking-widest text-graphite mb-2 font-medium"
                       >
-                        Correo Electrónico *
+                        {t.contact.emailLabel}
                       </label>
                       <input
                         id="contact-email"
@@ -274,7 +287,7 @@ export default function ContactSection({ preselectedBrand }) {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="nombre@empresa.cl"
+                        placeholder={t.contact.emailPlaceholder}
                         className="w-full bg-bone border border-charcoal/20 px-4 py-3 text-sm text-graphite placeholder:text-graphite-muted/45 focus:outline-none focus:border-copper transition-colors"
                       />
                     </div>
@@ -284,7 +297,7 @@ export default function ContactSection({ preselectedBrand }) {
                         htmlFor="contact-phone"
                         className="block text-[11px] uppercase tracking-widest text-graphite mb-2 font-medium"
                       >
-                        Teléfono / WhatsApp
+                        {t.contact.phoneLabel}
                       </label>
                       <input
                         id="contact-phone"
@@ -292,7 +305,7 @@ export default function ContactSection({ preselectedBrand }) {
                         type="tel"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+56 9 ..."
+                        placeholder={t.contact.phonePlaceholder}
                         className="w-full bg-bone border border-charcoal/20 px-4 py-3 text-sm text-graphite placeholder:text-graphite-muted/45 focus:outline-none focus:border-copper transition-colors"
                       />
                     </div>
@@ -304,18 +317,18 @@ export default function ContactSection({ preselectedBrand }) {
                         htmlFor="contact-inquiry-type"
                         className="block text-[11px] uppercase tracking-widest text-graphite mb-2 font-medium"
                       >
-                        Perfil de Consulta *
+                        {t.contact.inquiryTypeLabel}
                       </label>
                       <select
                         id="contact-inquiry-type"
-                        name="inquiryType"
-                        value={formData.inquiryType}
+                        name="inquiryTypeIndex"
+                        value={formData.inquiryTypeIndex}
                         onChange={handleChange}
                         className="w-full bg-bone border border-charcoal/20 px-4 py-3 text-sm text-graphite focus:outline-none focus:border-copper transition-colors"
                       >
-                        {CONTACT_INQUIRY_TYPES.map((type) => (
-                          <option key={type} value={type}>
-                            {type}
+                        {t.contact.inquiryTypes.map((typeLabel, idx) => (
+                          <option key={typeLabel} value={idx}>
+                            {typeLabel}
                           </option>
                         ))}
                       </select>
@@ -326,20 +339,18 @@ export default function ContactSection({ preselectedBrand }) {
                         htmlFor="contact-brand-interest"
                         className="block text-[11px] uppercase tracking-widest text-graphite mb-2 font-medium"
                       >
-                        Marca o Línea de Interés
+                        {t.contact.brandInterestLabel}
                       </label>
                       <select
                         id="contact-brand-interest"
-                        name="brandInterest"
-                        value={formData.brandInterest}
+                        name="brandId"
+                        value={formData.brandId}
                         onChange={handleChange}
                         className="w-full bg-bone border border-charcoal/20 px-4 py-3 text-sm text-graphite focus:outline-none focus:border-copper transition-colors"
                       >
-                        <option value="Portafolio Completo Ovando Cid">
-                          Portafolio Completo Ovando Cid
-                        </option>
-                        {brands.map((b) => (
-                          <option key={b.id} value={`${b.name} — ${b.subtitle}`}>
+                        <option value="all">{t.contact.fullPortfolioOption}</option>
+                        {localizedBrands.map((b) => (
+                          <option key={b.id} value={b.id}>
                             {b.name} — {b.subtitle} ({b.statusLabel})
                           </option>
                         ))}
@@ -352,7 +363,7 @@ export default function ContactSection({ preselectedBrand }) {
                       htmlFor="contact-message"
                       className="block text-[11px] uppercase tracking-widest text-graphite mb-2 font-medium"
                     >
-                      Mensaje / Requerimiento *
+                      {t.contact.messageLabel}
                     </label>
                     <textarea
                       id="contact-message"
@@ -361,21 +372,21 @@ export default function ContactSection({ preselectedBrand }) {
                       required
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Cuéntanos ciudad, volumen estimado, interés de catálogo o propuesta..."
+                      placeholder={t.contact.messagePlaceholder}
                       className="w-full bg-bone border border-charcoal/20 px-4 py-3 text-sm text-graphite placeholder:text-graphite-muted/45 focus:outline-none focus:border-copper transition-colors resize-y"
                     />
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <p className="text-[11px] text-graphite-muted font-light">
-                      Al enviar confirmas ser mayor de 18 años.
+                      {t.contact.ageConfirmNote}
                     </p>
                     <button
                       id="contact-submit-btn"
                       type="submit"
                       className="px-9 py-4 bg-charcoal text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-copper focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                     >
-                      Enviar Consulta Comercial
+                      {t.contact.submitBtn}
                     </button>
                   </div>
                 </form>

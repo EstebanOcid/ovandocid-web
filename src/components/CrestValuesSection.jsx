@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { MousePointerClick, Pin } from 'lucide-react'
 import { CREST_VALUES } from '../data/brands'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const CX = 281
 const CY = 439
@@ -37,14 +38,21 @@ function describeArc(cx, cy, radius, startAngle, endAngle) {
 }
 
 export default function CrestValuesSection() {
-  // `pinnedId` guarda el concepto que queda fijo al hacer clic;
-  // `hoveredId` muestra al instante el concepto por donde pasa el cursor.
+  const { lang, t } = useLanguage()
   const [pinnedId, setPinnedId] = useState(CREST_VALUES[0].id)
   const [hoveredId, setHoveredId] = useState(null)
 
+  // Combina ángulos exactos del SVG (CREST_VALUES) con las traducciones del idioma actual
+  const localizedValues = useMemo(() => {
+    return CREST_VALUES.map((baseVal) => {
+      const tr = t.crest.values.find((v) => v.id === baseVal.id)
+      return tr ? { ...baseVal, ...tr } : baseVal
+    })
+  }, [t])
+
   const displayedId = hoveredId || pinnedId
   const activeConcept =
-    CREST_VALUES.find((item) => item.id === displayedId) || CREST_VALUES[0]
+    localizedValues.find((item) => item.id === displayedId) || localizedValues[0]
 
   return (
     <section
@@ -65,7 +73,7 @@ export default function CrestValuesSection() {
             <div className="relative w-full max-w-[360px] sm:max-w-[410px] mx-auto select-none">
               <img
                 src="./assets/logo-completo-crest.png"
-                alt="Emblema completo de Casa Ovando Cid — Navidad, Chile: Respeto, Innovación, Paciencia y Constancia"
+                alt={t.crest.imgAlt}
                 width="568"
                 height="832"
                 className="w-full h-auto block pointer-events-none"
@@ -75,9 +83,9 @@ export default function CrestValuesSection() {
               <svg
                 viewBox="0 0 568 832"
                 className="absolute inset-0 w-full h-full"
-                aria-label="Conceptos interactivos del emblema Ovando Cid"
+                aria-label={t.crest.svgAria}
               >
-                {CREST_VALUES.map((concept) => {
+                {localizedValues.map((concept) => {
                   const isDisplayed = concept.id === displayedId
                   const isPinned = concept.id === pinnedId
                   const midAngle = (concept.startAngle + concept.endAngle) / 2
@@ -113,7 +121,7 @@ export default function CrestValuesSection() {
                       role="button"
                       tabIndex={0}
                       aria-pressed={isPinned}
-                      aria-label={`${concept.name} — pasa el cursor para explorar o haz clic para fijar`}
+                      aria-label={concept.name}
                       onClick={() => setPinnedId(concept.id)}
                       onMouseEnter={() => setHoveredId(concept.id)}
                       onMouseLeave={() => setHoveredId(null)}
@@ -127,9 +135,8 @@ export default function CrestValuesSection() {
                       }}
                       className="cursor-pointer focus:outline-none"
                     >
-                      <title>{`${concept.name} — Pasa el mouse para leer o haz clic para dejar fijo`}</title>
+                      <title>{concept.name}</title>
 
-                      {/* Resaltado ámbar/cobre sobre la palabra en el anillo del escudo */}
                       <path
                         d={sectorPath}
                         fill={
@@ -150,21 +157,15 @@ export default function CrestValuesSection() {
                         className="transition-all duration-200"
                       />
 
-                      {/* Arco guía exterior fino */}
                       <path
                         d={outerGuideArc}
                         fill="none"
-                        stroke={
-                          isDisplayed
-                            ? '#C59B5F'
-                            : 'rgba(197, 155, 95, 0.34)'
-                        }
+                        stroke={isDisplayed ? '#C59B5F' : 'rgba(197, 155, 95, 0.34)'}
                         strokeWidth={isDisplayed ? '2.5' : '1.2'}
                         strokeDasharray={isDisplayed ? 'none' : '3 4'}
                         className="transition-all duration-200"
                       />
 
-                      {/* Punto indicador exterior */}
                       <circle
                         cx={beacon.x}
                         cy={beacon.y}
@@ -175,7 +176,6 @@ export default function CrestValuesSection() {
                         className="transition-all duration-200"
                       />
 
-                      {/* Área sensible amplia para hover fluido y clic cómodo */}
                       <path d={hitPath} fill="transparent" />
                     </g>
                   )
@@ -185,7 +185,7 @@ export default function CrestValuesSection() {
 
             <p className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-amber-gold/80 text-center">
               <MousePointerClick className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
-              <span>Pasa el cursor por cada concepto o haz clic para fijarlo</span>
+              <span>{t.crest.hotspotHint}</span>
             </p>
           </div>
 
@@ -194,7 +194,7 @@ export default function CrestValuesSection() {
             <div className="flex items-center gap-4 mb-5">
               <span className="h-px w-10 bg-amber-gold" />
               <p className="text-xs uppercase tracking-editorial text-amber-gold font-medium">
-                El Emblema de la Casa · Navidad, Chile
+                {t.crest.kicker}
               </p>
             </div>
 
@@ -202,24 +202,23 @@ export default function CrestValuesSection() {
               id="emblema-heading"
               className="font-serif text-3xl sm:text-5xl font-normal text-bone leading-[1.12] mb-5"
             >
-              Cuatro principios grabados en nuestro{' '}
-              <span className="italic text-amber-gold">sello de origen.</span>
+              {t.crest.titleStart}{' '}
+              <span className="italic text-amber-gold">{t.crest.titleHighlight}</span>
             </h2>
 
             <p className="text-sm sm:text-base text-bone/70 font-light leading-relaxed max-w-2xl mb-9">
-              Nuestro escudo reúne los símbolos que custodian el oficio de{' '}
-              <strong className="font-medium text-bone">Ovando Cid</strong>: la mirada nocturna del
-              búho en bodega, las espigas de grano, las flores de lúpulo y los cuatro valores que
-              rigen cada creación nacida en Navidad, Chile.
+              {t.crest.introStart}{' '}
+              <strong className="font-medium text-bone">{t.crest.introBrand}</strong>
+              {t.crest.introEnd}
             </p>
 
-            {/* Botonera sincronizada de los 4 conceptos (también responde a hover + clic) */}
+            {/* Botonera sincronizada de los 4 conceptos (responde a hover + clic) */}
             <div
               role="tablist"
-              aria-label="Valores del emblema Ovando Cid"
+              aria-label={t.crest.tablistAria}
               className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8"
             >
-              {CREST_VALUES.map((concept) => {
+              {localizedValues.map((concept) => {
                 const isDisplayed = concept.id === displayedId
                 const isPinned = concept.id === pinnedId
                 return (
@@ -267,13 +266,13 @@ export default function CrestValuesSection() {
               })}
             </div>
 
-            {/* Contenedor de altura 100% fija mediante superposición CSS Grid (toma siempre el alto del texto más extenso sin mover un solo píxel) */}
+            {/* Contenedor de altura 100% fija mediante superposición CSS Grid */}
             <div
               id="crest-active-definition"
               aria-live="polite"
               className="grid grid-cols-1 grid-rows-1 border border-amber-gold/30 bg-obsidian shadow-2xl"
             >
-              {CREST_VALUES.map((concept) => {
+              {localizedValues.map((concept) => {
                 const isCurrent = concept.id === activeConcept.id
                 const isConceptPinned = concept.id === pinnedId
                 return (
@@ -296,13 +295,20 @@ export default function CrestValuesSection() {
                           {concept.subtitle}
                         </p>
                         <span className="text-[10px] uppercase tracking-widest text-bone/40">
-                          {isConceptPinned ? '· Fijado' : '· Haz clic para fijar'}
+                          {isConceptPinned ? t.crest.pinnedBadge : t.crest.clickToPin}
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-3xl sm:text-4xl text-bone mb-5">
-                        {concept.name}
-                      </h3>
+                      <div className="flex flex-wrap items-baseline gap-3 mb-5">
+                        <h3 className="font-serif text-3xl sm:text-4xl text-bone">
+                          {concept.name}
+                        </h3>
+                        {lang !== 'es' && concept.engravedWord && (
+                          <span className="text-[11px] uppercase tracking-editorial text-amber-gold/70">
+                            ({concept.engravedWord})
+                          </span>
+                        )}
+                      </div>
 
                       <p className="text-base sm:text-[1.05rem] text-bone/85 font-light leading-[1.8] mb-7">
                         {concept.definition}
@@ -310,10 +316,10 @@ export default function CrestValuesSection() {
                     </div>
 
                     <div className="pt-5 border-t border-bone/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <span className="text-[10px] uppercase tracking-editorial text-amber-gold/80">
-                        Compromiso en Bodega
+                      <span className="text-[10px] uppercase tracking-editorial text-amber-gold/80 shrink-0">
+                        {t.crest.commitmentLabel}
                       </span>
-                      <span className="text-xs sm:text-sm text-bone/70 italic font-serif">
+                      <span className="text-xs sm:text-sm text-bone/70 italic font-serif sm:text-right">
                         “{concept.commitment}”
                       </span>
                     </div>

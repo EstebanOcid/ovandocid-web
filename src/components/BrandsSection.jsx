@@ -1,23 +1,18 @@
 import { useState, useMemo } from 'react'
 import { ArrowUpRight, Sparkles, Clock } from 'lucide-react'
-import { BRAND_CATEGORIES, brands } from '../data/brands'
+import { BRAND_CATEGORIES } from '../data/brands'
 import { SHOW_STORE_LOCATOR } from '../data/storeLocations'
+import { useLanguage } from '../i18n/LanguageContext'
 
-/**
- * Placeholder oscuro, sobrio y minimalista para lanzamientos "Próximamente"
- * que aún no cuentan con fotografía de botella adjunta (ej. Noctua).
- */
-function MinimalDarkPlaceholder({ brand }) {
+function MinimalDarkPlaceholder({ brand, defaultCode }) {
   return (
     <div className="relative h-full w-full bg-gradient-to-b from-[#1A1816] via-charcoal to-[#0C0B0A] flex flex-col items-center justify-between p-8 text-center select-none overflow-hidden">
-      {/* Marco arquitectónico interior sutil */}
       <div className="pointer-events-none absolute inset-4 border border-amber-gold/15" />
 
       <span className="relative z-10 text-[10px] uppercase tracking-editorial text-amber-gold/65">
-        {brand.placeholderCode || 'RESERVA DE BODEGA'}
+        {brand.placeholderCode || defaultCode}
       </span>
 
-      {/* Monograma editorial sobrio */}
       <div className="relative z-10 my-auto flex flex-col items-center">
         <div className="w-24 h-24 rounded-full border border-amber-gold/30 flex items-center justify-center mb-5 transition-transform duration-700 group-hover:scale-105">
           <span className="font-serif italic text-5xl text-amber-gold/85">
@@ -32,28 +27,31 @@ function MinimalDarkPlaceholder({ brand }) {
       </div>
 
       <span className="relative z-10 text-[10px] uppercase tracking-widest text-bone/35">
-        Ovando Cid · Chile
+        Ovando Cid · {brand.origin}
       </span>
     </div>
   )
 }
 
 export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
+  const { t, localizedBrands } = useLanguage()
   const [activeCategory, setActiveCategory] = useState('Todos')
 
   const filteredBrands = useMemo(() => {
-    if (activeCategory === 'Todos') return brands
-    return brands.filter((b) => b.category === activeCategory)
-  }, [activeCategory])
+    if (activeCategory === 'Todos') return localizedBrands
+    return localizedBrands.filter((b) => b.category === activeCategory)
+  }, [activeCategory, localizedBrands])
 
-  // Tarjeta destacada principal (En producción y venta) vs resto del portafolio
   const featuredBrand = filteredBrands.find((b) => b.status === 'available' && b.featured)
   const gridBrands = filteredBrands.filter((b) => b.id !== featuredBrand?.id)
 
-  const getCategoryCount = (category) => {
-    if (category === 'Todos') return brands.length
-    return brands.filter((b) => b.category === category).length
+  const getCategoryCount = (categoryKey) => {
+    if (categoryKey === 'Todos') return localizedBrands.length
+    return localizedBrands.filter((b) => b.category === categoryKey).length
   }
+
+  const translateCategory = (catKey) =>
+    t.brandsSection.categories[catKey] || catKey
 
   return (
     <section
@@ -68,41 +66,43 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
             <div className="flex items-center gap-4 mb-5">
               <span className="h-px w-10 bg-copper" />
               <p className="text-xs uppercase tracking-editorial text-copper font-medium">
-                Portafolio de Casa Matriz
+                {t.brandsSection.kicker}
               </p>
             </div>
             <h2
               id="marcas-heading"
               className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-normal text-graphite leading-[1.1]"
             >
-              Nuestras <span className="italic">Marcas</span> &amp; Creaciones
+              {t.brandsSection.titleStart}{' '}
+              <span className="italic">{t.brandsSection.titleItalic}</span>{' '}
+              {t.brandsSection.titleEnd}
             </h2>
           </div>
 
           {/* Barra de filtros por categoría */}
           <div
             role="tablist"
-            aria-label="Filtrar marcas por categoría"
+            aria-label={t.brandsSection.filterAria}
             className="flex flex-wrap items-center gap-2 sm:gap-3 border-b border-charcoal/12 pb-3"
           >
-            {BRAND_CATEGORIES.map((category) => {
-              const isSelected = activeCategory === category
-              const count = getCategoryCount(category)
+            {BRAND_CATEGORIES.map((categoryKey) => {
+              const isSelected = activeCategory === categoryKey
+              const count = getCategoryCount(categoryKey)
               return (
                 <button
-                  key={category}
-                  id={`filter-tab-${category.toLowerCase()}`}
+                  key={categoryKey}
+                  id={`filter-tab-${categoryKey.toLowerCase()}`}
                   role="tab"
                   aria-selected={isSelected}
                   type="button"
-                  onClick={() => setActiveCategory(category)}
+                  onClick={() => setActiveCategory(categoryKey)}
                   className={`px-4 py-2 text-xs uppercase tracking-wideplus transition-all duration-300 ${
                     isSelected
                       ? 'bg-charcoal text-bone font-semibold'
                       : 'bg-transparent text-graphite-muted hover:text-graphite hover:bg-charcoal/5 font-medium'
                   }`}
                 >
-                  <span>{category}</span>
+                  <span>{translateCategory(categoryKey)}</span>
                   <sup className="ml-1 text-[10px] opacity-70">0{count}</sup>
                 </button>
               )
@@ -117,7 +117,6 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
             className="mb-14 sm:mb-16 bg-bone border border-charcoal/12 shadow-[0_24px_64px_rgba(18,18,18,0.07)] overflow-hidden transition-all duration-500"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Galería dual de producto (Botella con duraznos + vista costera en hover) */}
               <div
                 onClick={() => onSelectBrand(featuredBrand)}
                 className="lg:col-span-6 relative group cursor-pointer overflow-hidden bg-charcoal min-h-[400px] sm:min-h-[500px]"
@@ -130,12 +129,11 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                 {featuredBrand.secondaryImage && (
                   <img
                     src={featuredBrand.secondaryImage}
-                    alt={`${featuredBrand.name} servicio de aperitivo`}
+                    alt={`${featuredBrand.name} — ${featuredBrand.subtitle}`}
                     className="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700 ease-luxury group-hover:opacity-100"
                   />
                 )}
 
-                {/* Etiqueta visual "Disponible" */}
                 <div className="absolute top-5 left-5 z-10 inline-flex items-center gap-2 bg-charcoal/90 backdrop-blur-sm text-bone px-4 py-2 border border-amber-gold/40">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-gold" />
                   <span className="text-[11px] uppercase tracking-editorial font-medium text-amber-gold">
@@ -144,28 +142,26 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                 </div>
 
                 <div className="absolute bottom-4 right-4 z-10 bg-charcoal/80 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-widest text-bone/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Ver ficha completa
+                  {t.brandsSection.viewFullSheet}
                 </div>
               </div>
 
-              {/* Contenido editorial de Pupuya */}
               <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-7 border-b border-charcoal/10">
                     <span className="text-[11px] uppercase tracking-editorial text-copper font-semibold">
-                      {featuredBrand.category} · En Producción y Venta
+                      {translateCategory(featuredBrand.category)} · {t.brandsSection.inProduction}
                     </span>
                     <span className="text-xs tracking-widest uppercase text-graphite-muted font-medium">
                       {featuredBrand.volume} · {featuredBrand.abv} · {featuredBrand.origin}
                     </span>
                   </div>
 
-                  {/* Logotipo caligráfico oficial de Pupuya + título accesible */}
                   {featuredBrand.brandLogo && (
                     <div className="mb-4">
                       <img
                         src={featuredBrand.brandLogo}
-                        alt={`Logotipo oficial ${featuredBrand.name}`}
+                        alt={featuredBrand.name}
                         className="h-14 sm:h-16 w-auto object-contain"
                       />
                     </div>
@@ -186,18 +182,19 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                     {featuredBrand.description}
                   </p>
 
-                  {/* Resumen rápido de Notas de Cata */}
                   {featuredBrand.tastingNotes && (
                     <div className="bg-bone-warm/80 border border-charcoal/10 p-5 mb-8 space-y-2.5">
                       <p className="text-[10px] uppercase tracking-editorial text-copper font-semibold flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" strokeWidth={1.6} />
-                        <span>Perfil Sensorial &amp; Notas de Cata</span>
+                        <span>{t.brandsSection.sensoryProfile}</span>
                       </p>
                       <p className="text-xs sm:text-sm text-graphite leading-relaxed">
-                        <strong className="font-medium">Nariz:</strong> {featuredBrand.tastingNotes.nose}
+                        <strong className="font-medium">{t.brandsSection.noseLabel}</strong>{' '}
+                        {featuredBrand.tastingNotes.nose}
                       </p>
                       <p className="text-xs sm:text-sm text-graphite leading-relaxed">
-                        <strong className="font-medium">Boca:</strong> {featuredBrand.tastingNotes.palate}
+                        <strong className="font-medium">{t.brandsSection.palateLabel}</strong>{' '}
+                        {featuredBrand.tastingNotes.palate}
                       </p>
                     </div>
                   )}
@@ -211,7 +208,7 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                     onClick={() => onSelectBrand(featuredBrand)}
                     className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-charcoal text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-obsidian-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                   >
-                    <span>Conocer Pupuya</span>
+                    <span>{t.brandsSection.discoverPupuya}</span>
                   </button>
 
                   {featuredBrand.websiteUrl && (
@@ -220,7 +217,7 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                       href={featuredBrand.websiteUrl}
                       className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-copper text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-copper-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                     >
-                      <span>{featuredBrand.websiteLabel || 'Visitar Web'}</span>
+                      <span>{featuredBrand.websiteLabel || t.brandsSection.visitWeb}</span>
                       <ArrowUpRight
                         className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         strokeWidth={1.75}
@@ -234,7 +231,7 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                       href="#donde-encontrarnos"
                       className="inline-flex items-center justify-center px-6 py-4 border border-charcoal/25 text-graphite text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-charcoal hover:bg-charcoal/5"
                     >
-                      Ver Puntos de Venta (Mapa)
+                      {t.brandsSection.viewStoresMap}
                     </a>
                   ) : (
                     <button
@@ -243,7 +240,7 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                       onClick={() => onInquireBrand(featuredBrand)}
                       className="inline-flex items-center justify-center px-6 py-4 border border-charcoal/25 text-graphite text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-charcoal hover:bg-charcoal/5"
                     >
-                      Distribución
+                      {t.brandsSection.distributionBtn}
                     </button>
                   )}
                 </div>
@@ -252,16 +249,16 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
           </article>
         )}
 
-        {/* 2. GRILLA MODULAR ESCALABLE (Próximos lanzamientos y futuras etiquetas) */}
+        {/* 2. GRILLA MODULAR ESCALABLE */}
         {gridBrands.length > 0 && (
           <div>
             {activeCategory === 'Todos' && (
               <div className="flex items-center justify-between mb-8 pb-3 border-b border-charcoal/10">
                 <p className="text-xs uppercase tracking-editorial text-graphite-muted font-medium">
-                  Próximos Lanzamientos &amp; Desarrollos de Bodega
+                  {t.brandsSection.upcomingHeader}
                 </p>
                 <span className="hidden sm:inline text-[11px] uppercase tracking-widest text-graphite-muted/75">
-                  Ediciones Limitadas · Casa Ovando Cid
+                  {t.brandsSection.limitedEditions}
                 </span>
               </div>
             )}
@@ -280,7 +277,6 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                         : 'bg-charcoal text-bone border-bone/10 shadow-[0_20px_50px_rgba(18,18,18,0.22)]'
                     }`}
                   >
-                    {/* Imagen o Placeholder oscuro minimalista */}
                     <div>
                       <div className="relative aspect-[4/5] w-full overflow-hidden bg-obsidian">
                         {brand.image ? (
@@ -296,7 +292,7 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                             {brand.secondaryImage && (
                               <img
                                 src={brand.secondaryImage}
-                                alt={`${brand.name} vista alternativa`}
+                                alt={`${brand.name} — ${brand.subtitle}`}
                                 loading="lazy"
                                 className="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700 group-hover:opacity-90"
                               />
@@ -306,10 +302,12 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                             )}
                           </>
                         ) : (
-                          <MinimalDarkPlaceholder brand={brand} />
+                          <MinimalDarkPlaceholder
+                            brand={brand}
+                            defaultCode={t.brandsSection.defaultPlaceholderCode}
+                          />
                         )}
 
-                        {/* Etiqueta de estado ("Próximamente" / "En desarrollo" / "Disponible") */}
                         <div className="absolute top-4 left-4 z-10">
                           <span
                             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[10px] uppercase tracking-editorial font-medium backdrop-blur-sm border ${
@@ -318,20 +316,20 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                                 : 'bg-charcoal/85 text-bone/85 border-bone/20'
                             }`}
                           >
-                            {!isAvailable && <Clock className="w-3 h-3 text-amber-gold" strokeWidth={1.6} />}
+                            {!isAvailable && (
+                              <Clock className="w-3 h-3 text-amber-gold" strokeWidth={1.6} />
+                            )}
                             <span>{brand.statusLabel}</span>
                           </span>
                         </div>
 
-                        {/* Categoría arriba a la derecha */}
                         <div className="absolute top-4 right-4 z-10">
                           <span className="text-[10px] uppercase tracking-widest px-2.5 py-1 bg-charcoal/70 backdrop-blur-sm text-amber-gold/90">
-                            {brand.category}
+                            {translateCategory(brand.category)}
                           </span>
                         </div>
                       </div>
 
-                      {/* Cuerpo editorial de la tarjeta */}
                       <div className="p-7 sm:p-8">
                         <div className="flex items-center justify-between text-[11px] uppercase tracking-widest mb-3 opacity-65">
                           <span>{brand.abv}</span>
@@ -359,7 +357,6 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                       </div>
                     </div>
 
-                    {/* Pie interactivo de tarjeta */}
                     <div
                       className={`px-7 sm:px-8 py-4 border-t flex items-center justify-between text-xs uppercase tracking-wideplus font-medium transition-colors ${
                         isAvailable
@@ -367,7 +364,11 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                           : 'border-bone/10 text-bone/80 group-hover:text-amber-gold'
                       }`}
                     >
-                      <span>{isAvailable ? `Conocer ${brand.name}` : 'Explorar Avance & Ficha'}</span>
+                      <span>
+                        {isAvailable
+                          ? `${t.brandsSection.discoverBrandPrefix} ${brand.name}`
+                          : t.brandsSection.explorePreview}
+                      </span>
                       <ArrowUpRight
                         className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         strokeWidth={1.6}

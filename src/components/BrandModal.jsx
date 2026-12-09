@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { X, Wine, FileText, Utensils, ArrowRight, ArrowUpRight, CheckCircle2, MapPin } from 'lucide-react'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function BrandModal({ brand, onClose, onInquire, onLocateStores }) {
+  const { t } = useLanguage()
   const [activeImageIdx, setActiveImageIdx] = useState(0)
   const [activeTab, setActiveTab] = useState('cata')
 
@@ -24,6 +26,9 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
   if (!brand) return null
 
   const isAvailable = brand.status === 'available'
+  const translatedCategory =
+    t.brandsSection.categories[brand.category] || brand.category
+
   const galleryItems =
     brand.gallery && brand.gallery.length > 0
       ? brand.gallery
@@ -51,12 +56,11 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
             : 'bg-charcoal text-bone border-bone/15'
         }`}
       >
-        {/* Botón cerrar */}
         <button
           id="brand-modal-close"
           type="button"
           onClick={onClose}
-          aria-label="Cerrar ficha de marca"
+          aria-label={t.brandModal.closeAria}
           className={`fixed sm:absolute top-5 right-5 z-30 p-2.5 border transition-colors ${
             isAvailable
               ? 'bg-bone/90 border-charcoal/20 text-graphite hover:bg-charcoal hover:text-bone'
@@ -67,7 +71,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Columna izquierda: Galería fotográfica de la marca */}
+          {/* Columna izquierda: Galería fotográfica */}
           <div className="lg:col-span-5 bg-obsidian text-bone flex flex-col justify-between">
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-charcoal">
               {currentMedia ? (
@@ -90,7 +94,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                   </div>
                   <p className="font-serif text-3xl text-bone mb-2">{brand.name}</p>
                   <p className="text-xs uppercase tracking-editorial text-amber-gold/80">
-                    {brand.placeholderCode || 'En reposo de bodega'}
+                    {brand.placeholderCode || t.brandModal.restingInCellar}
                   </p>
                 </div>
               )}
@@ -100,7 +104,6 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
               </div>
             </div>
 
-            {/* Miniaturas de galería cuando hay múltiples fotografías del proyecto */}
             {galleryItems.length > 1 && (
               <div className="p-4 bg-charcoal border-t border-bone/10 grid grid-cols-5 gap-2.5">
                 {galleryItems.map((item, idx) => (
@@ -135,7 +138,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                     isAvailable ? 'text-copper' : 'text-amber-gold'
                   }`}
                 >
-                  {brand.category} · {brand.origin}
+                  {translatedCategory} · {brand.origin}
                 </span>
                 <span className="opacity-35">|</span>
                 <span className="text-xs uppercase tracking-widest opacity-75">
@@ -147,7 +150,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                 <div className="mb-3">
                   <img
                     src={isAvailable ? brand.brandLogo : brand.brandLogoLight || brand.brandLogo}
-                    alt={`Emblema ${brand.name}`}
+                    alt={brand.name}
                     className="h-12 w-auto object-contain"
                   />
                 </div>
@@ -172,7 +175,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                 {brand.story || brand.description}
               </p>
 
-              {/* Navegación interna de pestañas del dossier */}
+              {/* Pestañas internas */}
               <div
                 className={`flex flex-wrap gap-2 border-b pb-3 mb-7 ${
                   isAvailable ? 'border-charcoal/12' : 'border-bone/15'
@@ -191,7 +194,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                   }`}
                 >
                   <Wine className="w-3.5 h-3.5" strokeWidth={1.6} />
-                  <span>Notas de Cata</span>
+                  <span>{t.brandModal.tabTasting}</span>
                 </button>
 
                 <button
@@ -207,7 +210,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" strokeWidth={1.6} />
-                  <span>Ficha Técnica</span>
+                  <span>{t.brandModal.tabTech}</span>
                 </button>
 
                 {brand.perfectServe && (
@@ -224,19 +227,18 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                     }`}
                   >
                     <Utensils className="w-3.5 h-3.5" strokeWidth={1.6} />
-                    <span>Coctelería &amp; Maridaje</span>
+                    <span>{t.brandModal.tabCocktails}</span>
                   </button>
                 )}
               </div>
 
-              {/* Contenido Pestaña 1: Notas de Cata */}
               {activeTab === 'cata' && brand.tastingNotes && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
                   {[
-                    { label: 'Vista & Color', value: brand.tastingNotes.color },
-                    { label: 'Nariz & Aromas', value: brand.tastingNotes.nose },
-                    { label: 'Boca & Textura', value: brand.tastingNotes.palate },
-                    { label: 'Final & Persistencia', value: brand.tastingNotes.finish },
+                    { label: t.brandModal.colorLabel, value: brand.tastingNotes.color },
+                    { label: t.brandModal.noseLabel, value: brand.tastingNotes.nose },
+                    { label: t.brandModal.palateLabel, value: brand.tastingNotes.palate },
+                    { label: t.brandModal.finishLabel, value: brand.tastingNotes.finish },
                   ].map((item) => (
                     <div
                       key={item.label}
@@ -259,7 +261,6 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                 </div>
               )}
 
-              {/* Contenido Pestaña 2: Ficha Técnica */}
               {activeTab === 'ficha' && brand.technicalSheet && (
                 <div className="mb-8 divide-y divide-current/10 border-t border-b border-current/10">
                   {brand.technicalSheet.map((row) => (
@@ -276,7 +277,6 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                 </div>
               )}
 
-              {/* Contenido Pestaña 3: Coctelería Sugerida & Maridaje */}
               {activeTab === 'cocteleria' && brand.perfectServe && (
                 <div className="space-y-6 mb-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -300,7 +300,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                           </p>
                           <h4 className="font-serif text-xl text-graphite mb-2">{serve.name}</h4>
                           <p className="text-xs text-graphite-muted italic mb-3">
-                            Cristalería: {serve.glassware}
+                            {t.brandModal.glasswarePrefix} {serve.glassware}
                           </p>
                           <ul className="space-y-1 text-xs text-graphite leading-relaxed">
                             {serve.recipe.map((step) => (
@@ -318,12 +318,15 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                   {brand.pairings && (
                     <div className="p-5 border border-charcoal/12 bg-bone">
                       <p className="text-[10px] uppercase tracking-editorial text-copper font-semibold mb-3">
-                        Maridaje Gastronómico Sugerido
+                        {t.brandModal.pairingTitle}
                       </p>
                       <ul className="space-y-2 text-xs sm:text-sm text-graphite-muted font-light">
                         {brand.pairings.map((pairing) => (
                           <li key={pairing} className="flex items-start gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-copper shrink-0 mt-0.5" strokeWidth={1.6} />
+                            <CheckCircle2
+                              className="w-4 h-4 text-copper shrink-0 mt-0.5"
+                              strokeWidth={1.6}
+                            />
                             <span>{pairing}</span>
                           </li>
                         ))}
@@ -349,7 +352,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                     className="inline-flex items-center justify-center gap-2 px-5 py-4 border border-charcoal/25 text-graphite text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-copper hover:text-copper"
                   >
                     <MapPin className="w-3.5 h-3.5" strokeWidth={1.7} />
-                    <span>Puntos de Venta (Mapa)</span>
+                    <span>{t.brandModal.storesMapBtn}</span>
                   </button>
                 )}
 
@@ -367,8 +370,8 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                 >
                   <span>
                     {isAvailable
-                      ? 'Contacto Comercial'
-                      : 'Solicitar Información de Lanzamiento'}
+                      ? t.brandModal.commercialContactBtn
+                      : t.brandModal.launchInfoBtn}
                   </span>
                   {!brand.websiteUrl && (
                     <ArrowRight
@@ -384,7 +387,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                     href={brand.websiteUrl}
                     className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-copper text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-charcoal shrink-0"
                   >
-                    <span>{brand.websiteLabel || 'Visitar Web'}</span>
+                    <span>{brand.websiteLabel || t.brandModal.visitWebBtn}</span>
                     <ArrowUpRight
                       className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.75}

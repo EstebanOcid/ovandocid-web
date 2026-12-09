@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react'
 import BrandLogo from './BrandLogo'
+import LanguageSwitcher from './LanguageSwitcher'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const STORAGE_KEY = 'ovando_cid_age_verified_v1'
 
 export default function AgeGateModal() {
+  const { t } = useLanguage()
   const [isVerified, setIsVerified] = useState(() => {
     if (typeof window === 'undefined') return true
     try {
@@ -70,7 +73,7 @@ export default function AgeGateModal() {
 
       {/* Marco editorial */}
       <div
-        className={`relative w-full max-w-xl border border-bone/15 bg-charcoal/90 backdrop-blur-md px-7 py-10 sm:px-14 sm:py-14 text-center shadow-2xl transition-transform duration-500 ease-luxury ${
+        className={`relative w-full max-w-xl border border-bone/15 bg-charcoal/90 backdrop-blur-md px-7 py-10 sm:px-14 sm:py-12 text-center shadow-2xl transition-transform duration-500 ease-luxury ${
           isClosing ? 'scale-95' : 'scale-100'
         }`}
       >
@@ -80,12 +83,17 @@ export default function AgeGateModal() {
         <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-amber-gold/45" />
         <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-amber-gold/45" />
 
+        {/* Selector de idioma integrado en el Age Gate */}
+        <div className="flex justify-center mb-6">
+          <LanguageSwitcher tone="dark" idPrefix="agegate-lang" />
+        </div>
+
         <div className="flex justify-center mb-6">
           <BrandLogo variant="light" className="h-14 sm:h-16" />
         </div>
 
         <p className="text-[11px] uppercase tracking-editorial text-amber-gold/90 mb-5">
-          Casa Productora · Licores &amp; Cervezas · Chile
+          {t.ageGate.kicker}
         </p>
 
         <div className="mx-auto mb-7 h-px w-14 bg-amber-gold/40" />
@@ -96,12 +104,15 @@ export default function AgeGateModal() {
               id="age-gate-title"
               className="font-serif text-3xl sm:text-4xl font-normal text-bone leading-tight mb-4"
             >
-              ¿Eres mayor de <span className="italic text-amber-gold">18 años</span>?
+              {t.ageGate.questionPrefix}{' '}
+              <span className="italic text-amber-gold">{t.ageGate.questionHighlight}</span>
+              {t.ageGate.questionSuffix}
             </h2>
 
             <p className="text-sm text-bone/70 font-light leading-relaxed max-w-md mx-auto mb-8">
-              Para acceder al sitio corporativo de <strong className="font-medium text-bone/90">Ovando Cid</strong>,
-              debes contar con la edad legal para el consumo de bebidas alcohólicas vigente en Chile.
+              {t.ageGate.bodyPrefix}{' '}
+              <strong className="font-medium text-bone/90">{t.ageGate.bodyBrand}</strong>
+              {t.ageGate.bodySuffix}
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 mb-7">
@@ -111,7 +122,7 @@ export default function AgeGateModal() {
                 onClick={handleConfirmAge}
                 className="px-8 py-3.5 bg-amber-gold text-charcoal text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-copper hover:text-bone focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-gold"
               >
-                Sí, tengo 18 años o más
+                {t.ageGate.confirmBtn}
               </button>
 
               <button
@@ -120,7 +131,7 @@ export default function AgeGateModal() {
                 onClick={() => setIsDenied(true)}
                 className="px-7 py-3.5 border border-bone/25 text-bone/80 text-xs uppercase tracking-wideplus font-medium transition-all duration-300 hover:border-bone/60 hover:text-bone focus:outline-none focus-visible:ring-2 focus-visible:ring-bone/40"
               >
-                No, soy menor
+                {t.ageGate.denyBtn}
               </button>
             </div>
 
@@ -135,7 +146,7 @@ export default function AgeGateModal() {
                 onChange={(e) => setRememberChoice(e.target.checked)}
                 className="h-3.5 w-3.5 accent-copper bg-transparent border-bone/30 rounded-none"
               />
-              <span>Recordar mi preferencia en este dispositivo</span>
+              <span>{t.ageGate.remember}</span>
             </label>
           </>
         ) : (
@@ -144,11 +155,10 @@ export default function AgeGateModal() {
               id="age-gate-title"
               className="font-serif text-2xl sm:text-3xl text-bone mb-4"
             >
-              Acceso reservado a mayores de 18 años
+              {t.ageGate.deniedTitle}
             </h2>
             <p className="text-sm text-bone/70 font-light leading-relaxed max-w-md mx-auto mb-7">
-              En Casa Ovando Cid promovemos una cultura gastronómica consciente y responsable.
-              El ingreso a este sitio está restringido exclusivamente a mayores de edad según la legislación chilena (Ley N° 19.925).
+              {t.ageGate.deniedBody}
             </p>
             <button
               id="age-gate-back-btn"
@@ -156,13 +166,13 @@ export default function AgeGateModal() {
               onClick={() => setIsDenied(false)}
               className="text-xs uppercase tracking-wideplus text-amber-gold underline underline-offset-8 hover:text-bone transition-colors"
             >
-              Volver a verificar
+              {t.ageGate.backBtn}
             </button>
           </div>
         )}
 
         <p className="mt-8 pt-6 border-t border-bone/10 text-[10px] uppercase tracking-widest text-bone/45">
-          Disfruta con responsabilidad · Prohibida su venta a menores de 18 años
+          {t.ageGate.legalFooter}
         </p>
       </div>
     </div>

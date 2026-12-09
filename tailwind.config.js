@@ -20,8 +20,8 @@ export default {
         'amber-gold': '#C59B5F',
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', ' Cambria', 'serif'],
-        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'Cambria', 'serif'],
+        sans: ['"Plus Jakarta Sans"', '"Manrope"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       letterSpacing: {
         editorial: '0.22em',

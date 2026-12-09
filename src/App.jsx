@@ -12,20 +12,37 @@ import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import { useScrollReveal } from './hooks/useScrollReveal'
 import { SHOW_STORE_LOCATOR } from './data/storeLocations'
+import { useLanguage } from './i18n/LanguageContext'
 
 export default function App() {
-  const [selectedBrand, setSelectedBrand] = useState(null)
-  const [inquiryState, setInquiryState] = useState({ brand: null, count: 0 })
+  const { lang, localizedBrands } = useLanguage()
+  const [selectedBrandId, setSelectedBrandId] = useState(null)
+  const [inquiryState, setInquiryState] = useState({ brandId: null, count: 0 })
 
-  useScrollReveal(inquiryState.count)
+  useScrollReveal(`${lang}-${inquiryState.count}`)
+
+  const selectedBrand = selectedBrandId
+    ? localizedBrands.find((b) => b.id === selectedBrandId) || null
+    : null
+
+  const inquiredBrand = inquiryState.brandId
+    ? localizedBrands.find((b) => b.id === inquiryState.brandId) || null
+    : null
+
+  const handleSelectBrand = useCallback((brand) => {
+    setSelectedBrandId(brand ? brand.id : null)
+  }, [])
 
   const handleCloseModal = useCallback(() => {
-    setSelectedBrand(null)
+    setSelectedBrandId(null)
   }, [])
 
   const handleInquireBrand = useCallback((brand) => {
-    setSelectedBrand(null)
-    setInquiryState((prev) => ({ brand, count: prev.count + 1 }))
+    setSelectedBrandId(null)
+    setInquiryState((prev) => ({
+      brandId: brand ? brand.id : null,
+      count: prev.count + 1,
+    }))
     setTimeout(() => {
       const contactEl = document.getElementById('contacto')
       if (contactEl) {
@@ -35,7 +52,7 @@ export default function App() {
   }, [])
 
   const handleLocateStores = useCallback(() => {
-    setSelectedBrand(null)
+    setSelectedBrandId(null)
     setTimeout(() => {
       const mapEl = document.getElementById('donde-encontrarnos')
       if (mapEl) {
@@ -46,10 +63,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-bone text-graphite flex flex-col">
-      {/* 1. Verificación de Edad (+18 Chile) con preferencia en localStorage */}
+      {/* 1. Verificación de Edad (+18) con preferencia en localStorage y selector de idioma */}
       <AgeGateModal />
 
-      {/* 2. Barra de Navegación fija y minimalista */}
+      {/* 2. Barra de Navegación fija y minimalista con selector ES / EN / PT / RU */}
       <Navbar />
 
       {/* Contenido Principal */}
@@ -60,12 +77,12 @@ export default function App() {
         {/* 4. La Casa — Quiénes somos y 3 pilares numerados */}
         <HouseSection />
 
-        {/* 4B. El Emblema Original — Conceptos interactivos: Respeto, Innovación, Paciencia y Constancia */}
+        {/* 4B. El Emblema Original — Conceptos interactivos */}
         <CrestValuesSection />
 
         {/* 5. Nuestras Marcas — Portafolio escalable con filtro y ficha Pupuya */}
         <BrandsSection
-          onSelectBrand={setSelectedBrand}
+          onSelectBrand={handleSelectBrand}
           onInquireBrand={handleInquireBrand}
         />
 
@@ -78,12 +95,12 @@ export default function App() {
         {/* 8. Contacto Comercial, Distribución y Prensa */}
         <ContactSection
           key={`contact-${inquiryState.count}`}
-          preselectedBrand={inquiryState.brand}
+          preselectedBrand={inquiredBrand}
         />
       </main>
 
       {/* 9. Footer Corporativo y aviso de consumo responsable */}
-      <Footer onSelectBrand={setSelectedBrand} />
+      <Footer onSelectBrand={handleSelectBrand} />
 
       {/* Modal interactivo de detalle de marca (Ficha Técnica, Cata, Coctelería) */}
       <BrandModal

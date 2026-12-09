@@ -1,6 +1,8 @@
-import { HOUSE_PILLARS } from '../data/brands'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function HouseSection() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="la-casa"
@@ -15,7 +17,7 @@ export default function HouseSection() {
             <div className="flex items-center gap-4 mb-6">
               <span className="h-px w-10 bg-copper" />
               <p className="text-xs uppercase tracking-editorial text-copper font-medium">
-                La Casa · Quiénes Somos
+                {t.house.kicker}
               </p>
             </div>
 
@@ -23,37 +25,26 @@ export default function HouseSection() {
               id="la-casa-heading"
               className="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-normal text-graphite leading-[1.12] mb-8"
             >
-              Donde la memoria del territorio dialoga con la{' '}
-              <span className="italic text-copper">precisión del oficio.</span>
+              {t.house.titleStart}{' '}
+              <span className="italic text-copper">{t.house.titleHighlight}</span>
             </h2>
 
             <div className="space-y-5 text-base text-graphite-muted font-light leading-[1.8]">
               <p>
-                <strong className="font-medium text-graphite">Casa Ovando Cid</strong> nace con una
-                convicción clara: crear en Chile una casa productora capaz de reunir bajo un mismo
-                estándar de excelencia la maceración licorera de autor, la fermentación artesanal y
-                el reposo y maduración en bodega.
+                <strong className="font-medium text-graphite">{t.house.p1Brand}</strong>{' '}
+                {t.house.p1Rest}
               </p>
-              <p>
-                Lejos de las fórmulas estandarizadas, trabajamos cada receta desde el ingrediente
-                primario —como el huesillo secado al sol de nuestros valles, hierbas botánicas y
-                maltas seleccionadas— respetando los tiempos naturales de extracción, fermentación,
-                reposo y crianza en barricas de roble.
-              </p>
-              <p>
-                Nuestro portafolio está concebido como una colección viva para mesas, barras de
-                coctelería y personas que valoran la autenticidad detrás de cada botella.
-              </p>
+              <p>{t.house.p2}</p>
+              <p>{t.house.p3}</p>
             </div>
 
             {/* Sello / cita editorial */}
             <blockquote className="mt-10 pt-8 border-t border-charcoal/10">
               <p className="font-serif italic text-xl sm:text-2xl text-graphite leading-snug mb-3">
-                “Fermentar y madurar no es acelerar la naturaleza, sino custodiar su reposo hasta
-                el instante exacto en que alcanza armonía.”
+                {t.house.quote}
               </p>
               <footer className="text-[11px] uppercase tracking-editorial text-graphite-muted">
-                Casa Matriz Ovando Cid · Bodega &amp; Laboratorio de Sabores
+                {t.house.quoteFooter}
               </footer>
             </blockquote>
           </div>
@@ -65,13 +56,13 @@ export default function HouseSection() {
               <figure className="relative overflow-hidden bg-charcoal shadow-[0_24px_60px_rgba(18,18,18,0.12)]">
                 <img
                   src="./assets/house-oak-barrels.jpg"
-                  alt="Sala de barricas de roble con válvulas de fermentación en la bodega de Casa Ovando Cid"
+                  alt={t.house.barrelAlt}
                   loading="lazy"
                   className="w-full aspect-[4/5] object-cover object-center transition-transform duration-1000 ease-luxury hover:scale-[1.03]"
                 />
                 <figcaption className="flex items-center justify-between px-5 py-3.5 bg-charcoal text-bone/75 text-[11px] uppercase tracking-widest border-t border-bone/10">
-                  <span>Sala de Guarda · Barricas de Roble</span>
-                  <span className="text-amber-gold">Lotes de Bodega</span>
+                  <span>{t.house.barrelCaptionLeft}</span>
+                  <span className="text-amber-gold">{t.house.barrelCaptionRight}</span>
                 </figcaption>
               </figure>
 
@@ -79,12 +70,12 @@ export default function HouseSection() {
               <div className="mt-6 sm:mt-0 sm:w-72 sm:-mt-20 sm:-ml-8 relative z-10 bg-bone p-2.5 shadow-[0_18px_45px_rgba(18,18,18,0.14)] border border-charcoal/10">
                 <img
                   src="./assets/house-founders-bar.jpg"
-                  alt="Maestros fundadores de Ovando Cid junto a la torre de tiraje experimental"
+                  alt={t.house.foundersAlt}
                   loading="lazy"
                   className="w-full aspect-[4/3] object-cover"
                 />
                 <p className="pt-2.5 pb-1 px-1 text-[10px] uppercase tracking-widest text-graphite-muted">
-                  Maestros de Casa · Barra Experimental
+                  {t.house.foundersCaption}
                 </p>
               </div>
             </div>
@@ -94,7 +85,7 @@ export default function HouseSection() {
         {/* 3 Pilares Clave con numeración editorial */}
         <div className="mt-24 sm:mt-28 pt-14 border-t border-charcoal/12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
-            {HOUSE_PILLARS.map((pillar, index) => (
+            {t.house.pillars.map((pillar, index) => (
               <article
                 key={pillar.number}
                 className={`reveal-up reveal-delay-${index + 1} group relative pt-2`}
