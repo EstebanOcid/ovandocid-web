@@ -34,7 +34,7 @@ function MinimalDarkPlaceholder({ brand, defaultCode }) {
 }
 
 export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
-  const { t, localizedBrands } = useLanguage()
+  const { lang, t, localizedBrands } = useLanguage()
   const [activeCategory, setActiveCategory] = useState('Todos')
 
   const filteredBrands = useMemo(() => {

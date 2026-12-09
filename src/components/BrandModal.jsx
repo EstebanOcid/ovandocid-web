@@ -3,7 +3,7 @@ import { X, Wine, FileText, Utensils, ArrowRight, ArrowUpRight, CheckCircle2, Ma
 import { useLanguage } from '../i18n/LanguageContext'
 
 export default function BrandModal({ brand, onClose, onInquire, onLocateStores }) {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const [activeImageIdx, setActiveImageIdx] = useState(0)
   const [activeTab, setActiveTab] = useState('cata')
 
@@ -384,7 +384,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                 {brand.websiteUrl && (
                   <a
                     id="modal-cta-visitar-web"
-                    href={brand.websiteUrl}
+                    href={`${brand.websiteUrl}?lang=${lang}`}
                     className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-copper text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-charcoal shrink-0"
                   >
                     <span>{brand.websiteLabel || t.brandModal.visitWebBtn}</span>

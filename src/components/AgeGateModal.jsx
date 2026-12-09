@@ -4,15 +4,20 @@ import LanguageSwitcher from './LanguageSwitcher'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const STORAGE_KEY = 'ovando_cid_age_verified_v1'
+const SHARED_AGE_KEY = 'ovandocid_age_verified'
 
 export default function AgeGateModal() {
   const { t } = useLanguage()
   const [isVerified, setIsVerified] = useState(() => {
     if (typeof window === 'undefined') return true
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY)
-      const sessionSaved = window.sessionStorage.getItem(STORAGE_KEY)
-      return saved === 'true' || sessionSaved === 'true'
+      const saved =
+        window.localStorage.getItem(STORAGE_KEY) === 'true' ||
+        window.localStorage.getItem(SHARED_AGE_KEY) === 'true'
+      const sessionSaved =
+        window.sessionStorage.getItem(STORAGE_KEY) === 'true' ||
+        window.sessionStorage.getItem(SHARED_AGE_KEY) === 'true'
+      return saved || sessionSaved
     } catch {
       return false
     }
@@ -34,8 +39,10 @@ export default function AgeGateModal() {
     try {
       if (rememberChoice) {
         window.localStorage.setItem(STORAGE_KEY, 'true')
+        window.localStorage.setItem(SHARED_AGE_KEY, 'true')
       } else {
         window.sessionStorage.setItem(STORAGE_KEY, 'true')
+        window.sessionStorage.setItem(SHARED_AGE_KEY, 'true')
       }
     } catch {
       // Ignorar errores de almacenamiento privado

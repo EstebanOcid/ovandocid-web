@@ -3,7 +3,9 @@ import { LANGUAGES, translations } from './translations'
 import { getLocalizedBrands } from './brandTranslations'
 import { LanguageContext } from './LanguageContext'
 
-const LANG_STORAGE_KEY = 'ovando_cid_lang_v1'
+// Sincronizado con la misma clave `ovandocid_lang` de ovandocid.com/Pupuya
+const SHARED_LANG_KEY = 'ovandocid_lang'
+const LEGACY_LANG_KEY = 'ovando_cid_lang_v1'
 const SUPPORTED_CODES = LANGUAGES.map((l) => l.code)
 
 function detectInitialLanguage() {
@@ -13,13 +15,20 @@ function detectInitialLanguage() {
     const urlParams = new URLSearchParams(window.location.search)
     const queryLang = urlParams.get('lang')?.toLowerCase()
     if (queryLang && SUPPORTED_CODES.includes(queryLang)) {
-      window.localStorage.setItem(LANG_STORAGE_KEY, queryLang)
+      window.localStorage.setItem(SHARED_LANG_KEY, queryLang)
+      window.localStorage.setItem(LEGACY_LANG_KEY, queryLang)
       return queryLang
     }
 
-    const saved = window.localStorage.getItem(LANG_STORAGE_KEY)
-    if (saved && SUPPORTED_CODES.includes(saved)) {
-      return saved
+    const sharedSaved = window.localStorage.getItem(SHARED_LANG_KEY)?.toLowerCase()
+    if (sharedSaved && SUPPORTED_CODES.includes(sharedSaved)) {
+      return sharedSaved
+    }
+
+    const legacySaved = window.localStorage.getItem(LEGACY_LANG_KEY)?.toLowerCase()
+    if (legacySaved && SUPPORTED_CODES.includes(legacySaved)) {
+      window.localStorage.setItem(SHARED_LANG_KEY, legacySaved)
+      return legacySaved
     }
   } catch {
     // Ignorar restricciones de almacenamiento privado
@@ -35,7 +44,8 @@ export function LanguageProvider({ children }) {
     if (!SUPPORTED_CODES.includes(nextLang)) return
     setLangState(nextLang)
     try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang)
+      window.localStorage.setItem(SHARED_LANG_KEY, nextLang)
+      window.localStorage.setItem(LEGACY_LANG_KEY, nextLang)
     } catch {
       // Ignorar restricciones de almacenamiento
     }

@@ -4,6 +4,9 @@ on:
   push:
     branches: ['main']
   workflow_dispatch:
+  schedule:
+    # Revisa automáticamente cada 10 minutos si hubo cambios nuevos en EstebanOcid/pupuya-web
+    - cron: '*/10 * * * *'
 
 permissions:
   contents: read
@@ -15,7 +18,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check_sync:
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.verify.outputs.should_deploy }}
+    steps:
+      - name: Verificar si hay nuevos cambios por publicar
+        id: verify
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "Disparo directo (${{ github.event_name }}): desplegando inmediatamente."
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          REMOTE_SHA=$(curl -fsSL https://api.github.com/repos/EstebanOcid/pupuya-web/commits/main | jq -r '.sha // empty')
+          LIVE_SHA=$(curl -fsSL https://ovandocid.com/Pupuya/pupuya-version.txt 2>/dev/null | tr -d '[:space:]' || true)
+
+          echo "SHA en EstebanOcid/pupuya-web: $REMOTE_SHA"
+          echo "SHA publicado en ovandocid.com/Pupuya: $LIVE_SHA"
+
+          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" != "$LIVE_SHA" ]; then
+            echo "Nuevo cambio detectado en pupuya-web. Iniciando despliegue automático..."
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ovandocid.com/Pupuya ya está sincronizado con el último commit."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check_sync
+    if: needs.check_sync.outputs.should_deploy == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Casa Matriz (EstebanOcid/ovandocid-web)
@@ -42,6 +75,7 @@ jobs:
       - name: Integrar Pupuya en /Pupuya y /pupuya
         run: |
           mkdir -p dist/Pupuya dist/pupuya
+          PUPUYA_SHA=$(git -C _pupuya_repo rev-parse HEAD)
           rm -rf _pupuya_repo/.git
 
           if [ -f "_pupuya_repo/package.json" ]; then
@@ -63,6 +97,9 @@ jobs:
             cp -r _pupuya_repo/* dist/Pupuya/
             cp -r _pupuya_repo/* dist/pupuya/
           fi
+
+          echo "$PUPUYA_SHA" > dist/Pupuya/pupuya-version.txt
+          echo "$PUPUYA_SHA" > dist/pupuya/pupuya-version.txt
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
