@@ -13,11 +13,15 @@
 !/vite.config.js
 !/README.md
 
-# Whitelist source, public, and /Pupuya (or /pupuya) sub-site directories
+# Whitelist source, public, and optional local /Pupuya directories
 !/public/
 !/src/
 !/pupuya/
 !/Pupuya/
+
+# Ignore local preview copy of pupuya-web inside public/ (fetched live from EstebanOcid/pupuya-web in CI)
+/public/Pupuya/
+/public/pupuya/
 
 # Standard Node / Vite ignores inside whitelisted paths
 **/node_modules/
