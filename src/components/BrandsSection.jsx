@@ -214,7 +214,7 @@ export default function BrandsSection({ onSelectBrand, onInquireBrand }) {
                   {featuredBrand.websiteUrl && (
                     <a
                       id={`btn-visitar-web-${featuredBrand.id}`}
-                      href={featuredBrand.websiteUrl}
+                      href={`${featuredBrand.websiteUrl}?lang=${lang}`}
                       className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-copper text-bone text-xs uppercase tracking-wideplus font-semibold transition-all duration-300 hover:bg-copper-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                     >
                       <span>{featuredBrand.websiteLabel || t.brandsSection.visitWeb}</span>
