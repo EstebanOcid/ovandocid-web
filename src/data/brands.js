@@ -7,16 +7,19 @@
  * Campos principales requeridos:
  * - id: string único (slug)
  * - name: nombre comercial de la marca
- * - subtitle: denominación o estilo (ej. "Licor de Huesillo", "Estilo Whisky")
+ * - subtitle: denominación o estilo (ej. "Aperitivo de Huesillo", "Estilo Whisky")
  * - category: 'Licores' | 'Espirituosos' | 'Cervezas'
  * - status: 'available' | 'coming_soon'
  * - statusLabel: texto visual de la etiqueta ('Disponible' | 'Próximamente' | 'En desarrollo')
  * - featured: boolean (si es true y status === 'available', se presenta como tarjeta destacada)
  * - tagline: frase corta editorial
- * - description: narrativa evocadora del producto
+ * - description: narrativa del producto en tarjeta
+ * - story: narrativa del producto en ficha modal
  * - abv: graduación alcohólica (ej. '20° G.L.')
  * - volume: formato de botella/servicio (ej. '750 cc')
  * - image: ruta de imagen principal (o null para usar placeholder oscuro minimalista de la casa)
+ * - tastingNotes: notas de cata definitivas (para productos disponibles)
+ * - targetProfile: bloque único "Perfil buscado" (para productos en desarrollo)
  */
 
 export const BRAND_CATEGORIES = ['Todos', 'Licores', 'Espirituosos', 'Cervezas']
@@ -25,17 +28,17 @@ export const brands = [
   {
     id: 'pupuya',
     name: 'PUPUYA',
-    subtitle: 'Licor de Huesillo',
-    denomination: 'Aperitivo & Licor de Autor · Original y Natural',
+    subtitle: 'Aperitivo de Huesillo',
+    denomination: 'APERITIVO ARTESANAL · 100% HUESILLO',
     category: 'Licores',
     status: 'available',
     statusLabel: 'Disponible',
     featured: true,
-    tagline: 'La memoria solar del huesillo chileno, elevada a la alta coctelería.',
+    tagline: 'El sabor del huesillo chileno, llevado al mundo del aperitivo.',
     description:
-      'Inspirado en la brisa salina de la costa central y en la tradición más entrañable del verano chileno, Pupuya transforma el huesillo secado al sol en un licor de autor luminoso, sedoso y profundamente aromático. Una creación honesta y contemporánea, concebida tanto para el ritual del aperitivo como para la sobremesa.',
+      'Nuestro primer lanzamiento y carta de presentación. Pupuya es un aperitivo artesanal hecho 100% con huesillo secado al sol: dorado, fresco, aromático y muy versátil. Pensado para tomar solo con hielo o en cócteles simples como Spritz y Tonic.',
     story:
-      'Elaborado en lotes acotados por Casa Ovando Cid mediante maceración paciente de duraznos deshidratados seleccionados y notas botánicas sutiles. Cada botella, envuelta a mano en papel ilustrado inspirado en la flora costera de Pupuya, celebra el encuentro entre patrimonio culinario chileno y oficio licorero moderno.',
+      'Elaborado en lotes acotados en La Vega de Pupuya mediante maceración paciente de huesillos seleccionados, sin colorantes, sin saborizantes y sin especias añadidas. Cada botella busca capturar el sabor directo de la fruta en un formato liviano, moderno y fácil de disfrutar en barra o en casa.',
     abv: '20° G.L.',
     volume: '750 cc',
     origin: 'Chile',
@@ -52,148 +55,141 @@ export const brands = [
       },
       {
         src: './assets/pupuya-coastal-sunset.jpg',
-        caption: 'Ritual costero al atardecer frente al Pacífico chileno',
+        caption: 'Aperitivo costero al atardecer frente al Pacífico chileno',
       },
       {
         src: './assets/pupuya-spritz-cocktail.jpg',
-        caption: 'Pupuya Spritz Costero con romero fresco y flor de lavanda',
+        caption: 'Pupuya Spritz con hielo cristalino y botánicos frescos',
       },
       {
         src: './assets/pupuya-lifestyle-terrace.jpg',
-        caption: 'El nuevo carácter dorado del aperitivo chileno contemporáneo',
+        caption: 'Un formato dorado, fresco y fácil de disfrutar en terraza o mesa',
       },
       {
         src: './assets/pupuya-neon-bar.jpg',
-        caption: 'Presencia en barras de autor y sala de degustación de la casa',
+        caption: 'Presencia en barras y sala de degustación de la casa',
       },
     ],
     tastingNotes: {
-      color: 'Ámbar dorado brillante con destellos cobrizos y lágrima delicada.',
-      nose: 'Durazno deshidratado al sol, miel de ulmo suave, caramelo rubio, piel de damasco y un fondo floral sutil.',
+      color: 'Dorado brillante natural, obtenido únicamente de la fruta.',
+      nose: 'Durazno deshidratado al sol, fruta madura, notas cálidas de carozo y un perfil naturalmente aromático.',
       palate:
-        'Entrada sedosa y envolvente; dulzor equilibrado por una acidez frutal natural, notas de carozo tostado, canela fina y especias cálidas.',
-      finish:
-        'Largo, limpio y fragante, dejando un recuerdo persistente a fruta de verano confitada.',
+        'Entrada amable y ligera, dulzor natural de la fruta equilibrado con una acidez fresca y un final limpio.',
+      finish: 'Limpio, frutal y refrescante, invita al siguiente sorbo.',
     },
     technicalSheet: [
-      { label: 'Categoría', value: 'Licor / Aperitivo de Autor' },
+      { label: 'Categoría', value: 'Aperitivo Artesanal' },
       { label: 'Grado Alcohólico', value: '20° G.L. (20% Alc./Vol.)' },
       { label: 'Formato', value: 'Botella 750 cc con envoltorio ilustrado' },
-      { label: 'Ingrediente Noble', value: 'Huesillo chileno seleccionado (durazno deshidratado)' },
-      { label: 'Elaboración', value: 'Maceración natural en pequeños lotes, sin esencias artificiales' },
-      { label: 'Temperatura Ideal', value: '6 °C a 8 °C o sobre hielo cristalino en roca grande' },
-      { label: 'Origen', value: 'Producido y embotellado en Chile por Casa Ovando Cid' },
+      { label: 'Ingrediente', value: '100% huesillo chileno secado al sol' },
+      {
+        label: 'Elaboración',
+        value: 'Maceración paciente en La Vega de Pupuya, sin colorantes, saborizantes ni especias añadidas',
+      },
+      { label: 'Temperatura Ideal', value: '6 °C a 8 °C o directo con hielo' },
+      { label: 'Origen', value: 'La Vega de Pupuya · Navidad, Chile' },
     ],
     perfectServe: [
       {
-        name: 'Pupuya Spritz Costero',
-        subtitle: 'Cóctel insignia de aperitivo',
+        name: 'Pupuya Spritz',
+        subtitle: 'Cóctel fresco de aperitivo',
         image: './assets/pupuya-spritz-cocktail.jpg',
-        glassware: 'Copa balón amplia con abundante hielo cristalino',
+        glassware: 'Copa balón amplia con abundante hielo',
         recipe: [
-          '60 ml de Pupuya — Licor de Huesillo',
+          '60 ml de Pupuya — Aperitivo de Huesillo',
           '90 ml de espumante Brut chileno bien frío',
-          '30 ml de agua con gas de burbuja fina',
-          'Garnish: ramita de romero fresco y flor de lavanda',
+          '30 ml de agua con gas',
+          'Garnish: ramita de romero fresco o piel cítrica',
         ],
       },
       {
-        name: 'Pupuya en las Rocas & Piel Cítrica',
-        subtitle: 'Servicio puro de sobremesa',
+        name: 'Pupuya en las Rocas',
+        subtitle: 'Servicio directo y simple',
         image: './assets/pupuya-lifestyle-toast.jpg',
-        glassware: 'Vaso corto Old Fashioned con cubo de hielo macizo',
+        glassware: 'Vaso corto con hielo grande',
         recipe: [
-          '75 ml de Pupuya — Licor de Huesillo frío',
-          '1 roca grande de hielo translúcido',
-          'Aceites esenciales expresados de piel de naranja o limón sutil',
+          '75 ml de Pupuya — Aperitivo de Huesillo frío',
+          'Abundante hielo en roca',
+          'Opcional: piel de naranja o limón para resaltar su frescor',
         ],
       },
     ],
     pairings: [
-      'Tabla de quesos maduros de cabra, brie horneado con frutos secos o queso mantecoso artesanal.',
-      'Crudos costeros, tiradito de pesca blanca o entradas con notas ahumadas y cítricas.',
-      'Postres de repostería chilena contemporánea, tartas de almendra, helado de vainilla natural o chocolate amargo 70%.',
+      'Tablas de quesos suaves o maduros, frutos secos tostados y picoteos de terraza.',
+      'Pescados blancos, ceviches, crudos costeros o entradas frescas con toque cítrico.',
+      'Postres simples con fruta de estación, tartas de almendra o helado artesanal.',
     ],
   },
   {
     id: 'white-dog',
     name: 'WHITE DOG',
     subtitle: 'Estilo Whisky',
-    denomination: 'Espirituoso Estilo Whisky · Carácter Puro',
+    denomination: 'PRÓXIMO LANZAMIENTO · PERFIL DE CEREAL PURO',
     category: 'Espirituosos',
     status: 'coming_soon',
     statusLabel: 'Próximamente',
     featured: false,
-    tagline: 'Carácter crudo, franco y auténtico inspirado en la pureza del grano.',
+    tagline: 'El carácter original del grano pensado para coctelería contemporánea.',
     description:
-      'Propuesta de estilo whisky con perfil directo, limpio y sin concesiones. Una expresión honesta trabajada en bodega mediante reposo controlado y afinación precisa para resaltar las notas primarias de cereal.',
+      'Un proyecto en desarrollo que explora el lado más directo del destilado de cereal antes de pasar por madera. Buscamos un perfil limpio, franco y expresivo, pensado especialmente para coctelería contemporánea.',
     story:
-      'White Dog explora la vertiente más indómita del estilo whisky antes de las largas guardas en madera. Una edición pensada para barras contemporáneas, coctelería de autor y paladares que buscan un carácter franco y expresivo bajo el sello de Casa Ovando Cid.',
-    abv: '40° – 43° G.L. (Est.)',
-    volume: '750 cc / Growler',
+      'Con White Dog queremos acercar a barras y curiosos el carácter original del grano sin ocultar nada detrás de largas guardas. Actualmente estamos ajustando receta y afinación en bodega para lograr un espirituoso versátil, con presencia en copa y gran rendimiento en cócteles de autor.',
+    abv: '40° – 43° G.L. est.',
+    volume: '750 cc',
     origin: 'Chile',
     image: './assets/white-dog-editorial.jpg',
-    tastingNotes: {
-      color: 'Cristalino absoluto, brillante y de densidad limpia.',
-      nose: 'Maíz dulce y cebada malteada, pan recién horneado, pimienta blanca y notas minerales.',
-      palate: 'Ataque vibrante y cálido; dulzor natural del cereal, textura sedosa y especia viva.',
-      finish: 'Seco, franco y persistente, con eco de grano tostado.',
-    },
+    targetProfile:
+      'Transparente, limpio y aromático, con foco en notas dulces de cereal, textura amable y un final seco y directo.',
     technicalSheet: [
-      { label: 'Categoría', value: 'Espirituoso — Estilo White Dog Whisky' },
-      { label: 'Estado', value: 'En reposo y afinación de bodega · Próximo lanzamiento' },
-      { label: 'Graduación Estimada', value: '40° – 43° G.L.' },
-      { label: 'Perfil', value: 'Carácter puro de grano · Reposo controlado sin madera' },
+      { label: 'Categoría', value: 'Espirituoso — Estilo Whisky sin madera' },
+      { label: 'Estado', value: 'Próximo lanzamiento · Ajuste de receta y afinación en bodega' },
+      { label: 'Graduación Estimada', value: '40° – 43° G.L. est.' },
+      { label: 'Formato Estimado', value: '750 cc' },
     ],
   },
   {
     id: 'noctua',
     name: 'NOCTUA',
     subtitle: 'Licor de Hierbas',
-    denomination: 'Maceración Botánica Nocturna · Digestivo de Casa',
+    denomination: 'EN DESARROLLO · DIGESTIVO BOTÁNICO',
     category: 'Licores',
     status: 'coming_soon',
     statusLabel: 'Próximamente',
     featured: false,
-    tagline: 'Complejidad botánica concebida para la quietud de la noche y la sobremesa.',
+    tagline: 'Equilibrio entre frescor herbal, amargor agradable y calidez para la sobremesa.',
     description:
-      'Una arquitectura secreta de hierbas nativas, raíces amargas, cortezas y flores maceradas lentamente en oscuridad. Noctua nace como el gran digestivo botánico de Ovando Cid: profundo, balsámico y magnético.',
+      'Nuestro futuro digestivo herbal. Una maceración de hierbas, raíces amargas y cortezas diseñada para equilibrar frescor, amargor y calidez, tanto para la sobremesa como para coctelería clásica.',
     story:
-      'Bautizado en honor al búho que custodia el silencio de nuestra bodega, Noctua equilibra amargor elegante, frescor herbal y calidez especiada mediante reposo paciente para cerrar la mesa o estructurar coctelería clásica de autor.',
-    abv: '32° G.L. (Est.)',
+      'Inspirado en el búho de nuestro emblema, Noctua es nuestra apuesta por un licor de hierbas con identidad propia. Estamos trabajando en pruebas de maceración que combinen amargor agradable, notas herbales frescas y un dulzor contenido que funcione solo con hielo o en tragos de barra.',
+    abv: '32° G.L. est.',
     volume: '750 cc',
     origin: 'Chile',
-    // Sin fotografía de botella adjunta: utiliza el placeholder oscuro, sobrio y minimalista de la casa
     image: null,
-    placeholderCode: 'LOTE BOTÁNICO · N° 03',
+    placeholderCode: 'LOTE BOTÁNICO · EN DESARROLLO',
     placeholderMonogram: 'N',
-    tastingNotes: {
-      color: 'Caoba profundo con reflejos verde oliva y ámbar oscuro.',
-      nose: 'Hierbas de monte, raíz de genciana, piel de naranja amarga, anís estrellado y resina.',
-      palate: 'Equilibrio tenso entre dulzor sedoso y amargor botánico noble, con capas mentoladas y especiadas.',
-      finish: 'Balsámico, largo y reconfortante, ideal para la sobremesa.',
-    },
+    targetProfile:
+      'Color ámbar oscuro, aroma herbal y cítrico, con un balance limpio entre frescor botánico y final cálido.',
     technicalSheet: [
-      { label: 'Categoría', value: 'Licor de Hierbas & Amaro de Autor' },
-      { label: 'Estado', value: 'En reposo y maduración botánica · Próximamente' },
-      { label: 'Graduación Estimada', value: '32° G.L.' },
-      { label: 'Servicio Sugerido', value: 'Puro a temperatura de cava, sobre roca o en alta coctelería' },
+      { label: 'Categoría', value: 'Licor de Hierbas — Digestivo Botánico' },
+      { label: 'Estado', value: 'En desarrollo · Pruebas de maceración en bodega' },
+      { label: 'Graduación Estimada', value: '32° G.L. est.' },
+      { label: 'Servicio Pensado', value: 'Solo con hielo en sobremesa o en tragos de barra' },
     ],
   },
   {
     id: 'linea-cervecera',
     name: 'LÍNEA CERVECERA',
-    subtitle: 'Cervezas de Casa Ovando Cid',
-    denomination: 'Fermentaciones de Autor & Maduración en Barrica',
+    subtitle: 'Cervezas Ovando Cid',
+    denomination: 'EN DESARROLLO · FERMENTACIÓN & BARRICA',
     category: 'Cervezas',
     status: 'coming_soon',
     statusLabel: 'En desarrollo',
     featured: false,
-    tagline: 'Maltas de carácter, fermentación paciente y maduración junto a nuestras barricas.',
+    tagline: 'Cervezas con carácter, buena tomabilidad y cruces con barrica de roble.',
     description:
-      'La expresión cervecera de Ovando Cid explora estilos de inspiración europea y experimental: desde ales cobrizas y stouts sedosas hasta lotes reposados y madurados en las barricas de roble que habitan nuestra bodega.',
+      'La cerveza es el origen de nuestra historia. Hoy estamos desarrollando nuevas recetas pensadas para botella y barril, combinando estilos de inspiración europea con partidas reposadas en barrica de roble.',
     story:
-      'En Casa Ovando Cid la cervecería y la bodega de maceración y crianza comparten techo, filosofía y rigor técnico. Actualmente en desarrollo de recetas definitivas para formato botella y líneas exclusivas de barril para gastronomía.',
+      'Volvemos a nuestras raíces cerveceras con una nueva etapa enfocada en gastronomía y distribución. Estamos afinando recetas estables para formato botella y líneas de barril, manteniendo lo que siempre nos ha gustado hacer: cervezas con carácter, buena tomabilidad y cruces interesantes con la madera.',
     abv: '5.5° – 8.5° G.L.',
     volume: '330 cc · Barril On-Trade',
     origin: 'Chile',
@@ -202,28 +198,24 @@ export const brands = [
     gallery: [
       {
         src: './assets/hero-goblet-chiaroscuro.jpg',
-        caption: 'Servicio en copa oficial Ovando Cid — perfil rubí y espuma cremosa',
+        caption: 'Servicio en copa grabada Ovando Cid — carácter maltoso y espuma cremosa',
       },
       {
         src: './assets/beers-trio-goblets.jpg',
-        caption: 'Trilogía experimental en desarrollo: Amber, Dark Stout y Red Ale de guarda',
+        caption: 'Pruebas de recetas en bodega: estilos de inspiración europea y guarda',
       },
       {
         src: './assets/beer-amber-goblet.jpg',
-        caption: 'Expresión ámbar de cuerpo equilibrado y carácter maltoso',
+        caption: 'Perfil ámbar pensado para buena tomabilidad y mesa',
       },
     ],
-    tastingNotes: {
-      color: 'Gama desde ámbar cobrizo profundo hasta caoba oscuro con espuma marfil persistente.',
-      nose: 'Maltas tostadas, caramelo fino, frutos secos, ésteres nobles y sutiles notas de roble.',
-      palate: 'Cuerpo estructurado, carbonatación fina y final gastronómico limpio.',
-      finish: 'Equilibrado, complejo y diseñado para el maridaje en mesa.',
-    },
+    targetProfile:
+      'Estilos maltosos, estructurados y gastronómicos, desde recetas accesibles para acompañar la comida hasta partidas limitadas maduradas en roble.',
     technicalSheet: [
-      { label: 'Categoría', value: 'Cervezas Artesanales de Autor & Guarda' },
-      { label: 'Estado', value: 'En desarrollo · Lotes piloto de bodega' },
-      { label: 'Estilos en Estudio', value: 'Amber de Guarda, Barrel-Aged Dark Ale & Red Experimental' },
-      { label: 'Formatos Futuros', value: 'Botella gastronómica y embarrilado selecto' },
+      { label: 'Categoría', value: 'Cervezas Ovando Cid · Botella & Barril' },
+      { label: 'Estado', value: 'En desarrollo · Afinación de recetas estables' },
+      { label: 'Graduación', value: '5.5° – 8.5° G.L.' },
+      { label: 'Formatos', value: '330 cc · Barril On-Trade' },
     ],
   },
 ]
@@ -232,23 +224,23 @@ export const HOUSE_PILLARS = [
   {
     number: '01',
     title: 'Origen',
-    subtitle: 'Identidad territorial sin artificios',
+    subtitle: 'Ingredientes reales, sin atajos',
     description:
-      'Seleccionamos materias primas nobles que narran un paisaje: frutas secadas al sol de nuestros valles, botánicos con memoria local, granos y aguas tratadas con respeto absoluto por su pureza.',
+      'Partimos de materias primas chilenas con sabor propio: fruta deshidratada al sol, granos y botánicos elegidos por su calidad, sin esencias artificiales que disfracen el producto.',
   },
   {
     number: '02',
     title: 'Oficio',
-    subtitle: 'Rigor técnico y paciencia de bodega',
+    subtitle: 'Aprendizaje técnico y lotes acotados',
     description:
-      'Unimos métodos tradicionales de maceración, fermentación y guarda en roble con control contemporáneo en pequeños lotes, privilegiando la precisión sensorial por sobre el volumen.',
+      'Combinamos métodos clásicos de maceración, fermentación y guarda en roble con control en planta, priorizando la consistencia de cada lote por sobre el volumen.',
   },
   {
     number: '03',
-    title: 'Carácter',
-    subtitle: 'Licores y cervezas con firma propia',
+    title: 'Visión',
+    subtitle: 'Bebidas para compartir y volver a pedir',
     description:
-      'Cada etiqueta nacida bajo el sello Ovando Cid posee una personalidad reconocible en copa: honesta, gastronómica y pensada para perdurar en la conversación y en la memoria.',
+      'Queremos crear etiquetas con personalidad clara, pensadas para funcionar igual de bien en una carta de coctelería que en una mesa con amigos.',
   },
 ]
 
@@ -257,10 +249,10 @@ export const CREST_VALUES = [
     id: 'respeto',
     number: '01',
     name: 'Respeto',
-    subtitle: 'Honestidad con el origen y la materia prima',
+    subtitle: 'Honestidad con el ingrediente',
     definition:
-      'Trabajamos y cuidamos el origen de la materia prima, privilegiando los sabores honestos y naturales, sin artificios, esencias sintéticas ni atajos. Respetamos los ciclos de la tierra, la nobleza de cada fruto, grano y botánico seleccionado, y la identidad territorial de Navidad, Chile, donde nace nuestra casa.',
-    commitment: 'Ingredientes reales, procesos limpios y expresión fiel del origen en cada botella.',
+      'Cuidamos cada materia prima desde el origen y dejamos que su sabor sea el protagonista, sin colorantes, saborizantes ni atajos. Queremos que lo que pruebas en la copa refleje fielmente lo que dice la etiqueta.',
+    commitment: 'Ingredientes reales, procesos limpios y transparencia en cada botella.',
     startAngle: 136,
     endAngle: 176,
   },
@@ -268,10 +260,10 @@ export const CREST_VALUES = [
     id: 'innovacion',
     number: '02',
     name: 'Innovación',
-    subtitle: 'Mirada creativa desde nuestra tradición',
+    subtitle: 'Mirada nueva sobre sabores conocidos',
     definition:
-      'Reinterpretamos sabores con memoria chilena desde una perspectiva contemporánea y gastronómica. Innovar, para Casa Ovando Cid, no es disfrazar el ingrediente, sino explorar nuevas maceraciones, fermentaciones de autor y métodos de crianza que den vida a licores y cervezas con carácter propio.',
-    commitment: 'Recetas originales de autor y diálogo constante entre licorería y cervecería.',
+      'Buscamos llevar sabores parte de la memoria chilena a formatos actuales de aperitivo, coctelería y cerveza. Para nosotros innovar no es complicar la receta, sino animarse a explorar nuevas maceraciones y fermentaciones con sentido.',
+    commitment: 'Recetas propias y ganas constantes de explorar entre licorería y cervecería.',
     startAngle: 200,
     endAngle: 253,
   },
@@ -279,10 +271,10 @@ export const CREST_VALUES = [
     id: 'paciencia',
     number: '03',
     name: 'Paciencia',
-    subtitle: 'El tiempo como ingrediente irremplazable',
+    subtitle: 'Respetar el ritmo de cada receta',
     definition:
-      'Entendemos que la verdadera complejidad aromática nunca se fuerza. Custodiamos en silencio cada extracción natural, cada fermentación lenta y cada etapa de reposo y maduración en bodega y barricas de roble, esperando el instante exacto en que cada creación alcanza plenitud y equilibrio.',
-    commitment: 'Fermentaciones sin prisa, reposo prolongado y maduración cuidada en bodega.',
+      'Sabemos que un buen aroma y un sabor redondo no se consiguen a la rápida. Damos espacio a cada maceración, fermentación y reposo en bodega hasta que la bebida llega al punto que buscamos.',
+    commitment: 'Fermentaciones sin apuro, maceraciones largas y reposo real.',
     startAngle: 287,
     endAngle: 338,
   },
@@ -290,10 +282,10 @@ export const CREST_VALUES = [
     id: 'constancia',
     number: '04',
     name: 'Constancia',
-    subtitle: 'Rigor y oficio en cada pequeño lote',
+    subtitle: 'Disciplina lote tras lote',
     definition:
-      'El prestigio de una casa productora se construye día a día. La constancia guía la disciplina técnica de nuestra bodega, la precisión en cada proceso y el cuidado lote tras lote, asegurando que toda botella que lleva el emblema de Ovando Cid mantenga intacta nuestra promesa de calidad.',
-    commitment: 'Disciplina diaria en bodega, trazabilidad por lote y excelencia intransable.',
+      'La confianza en una marca se gana con hechos, no con discursos. Trabajamos con orden, trazabilidad y rigor en cada partida para que cada botella que salga de nuestra planta mantenga siempre el mismo nivel.',
+    commitment: 'Trabajo serio en planta, control por lote y mejora continua.',
     startAngle: -5,
     endAngle: 47,
   },
@@ -303,6 +295,6 @@ export const CONTACT_INQUIRY_TYPES = [
   'Bar / Restaurante / Hotel (Canal On-Trade)',
   'Botillería / Tienda Especializada (Canal Off-Trade)',
   'Distribuidor Comercial',
-  'Compra Directa — Pupuya',
+  'Muestras & Condiciones Comerciales — Pupuya',
   'Prensa, Eventos y Colaboraciones',
 ]

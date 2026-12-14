@@ -26,6 +26,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
   if (!brand) return null
 
   const isAvailable = brand.status === 'available'
+  const hasTargetProfileOnly = Boolean(brand.targetProfile && !brand.tastingNotes)
   const translatedCategory =
     t.brandsSection.categories[brand.category] || brand.category
 
@@ -129,7 +130,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
             )}
           </div>
 
-          {/* Columna derecha: Dossier técnico, notas de cata y coctelería */}
+          {/* Columna derecha: Dossier técnico, notas de cata / perfil buscado y coctelería */}
           <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-4 pr-10">
@@ -194,7 +195,11 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                   }`}
                 >
                   <Wine className="w-3.5 h-3.5" strokeWidth={1.6} />
-                  <span>{t.brandModal.tabTasting}</span>
+                  <span>
+                    {hasTargetProfileOnly
+                      ? t.brandModal.tabTargetProfile
+                      : t.brandModal.tabTasting}
+                  </span>
                 </button>
 
                 <button
@@ -232,6 +237,7 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                 )}
               </div>
 
+              {/* Productos disponibles: 4 bloques de Notas de Cata */}
               {activeTab === 'cata' && brand.tastingNotes && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
                   {[
@@ -258,6 +264,29 @@ export default function BrandModal({ brand, onClose, onInquire, onLocateStores }
                       <p className="text-sm font-light leading-relaxed opacity-90">{item.value}</p>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {/* Productos en desarrollo: único bloque limpio "Perfil buscado" */}
+              {activeTab === 'cata' && hasTargetProfileOnly && (
+                <div
+                  id="modal-target-profile-block"
+                  className={`p-6 border mb-8 ${
+                    isAvailable
+                      ? 'bg-bone-warm/70 border-charcoal/10'
+                      : 'bg-obsidian border-bone/12'
+                  }`}
+                >
+                  <p
+                    className={`text-[10px] uppercase tracking-editorial font-semibold mb-2.5 ${
+                      isAvailable ? 'text-copper' : 'text-amber-gold'
+                    }`}
+                  >
+                    {t.brandModal.targetProfileLabel}
+                  </p>
+                  <p className="text-sm sm:text-base font-light leading-relaxed opacity-90">
+                    {brand.targetProfile}
+                  </p>
                 </div>
               )}
 

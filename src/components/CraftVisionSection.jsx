@@ -38,8 +38,8 @@ export default function CraftVisionSection() {
               className="font-serif text-3xl sm:text-5xl lg:text-[3.5rem] font-normal text-bone leading-[1.1] mb-8"
             >
               {t.craft.titleStart}{' '}
-              <span className="italic text-amber-gold">{t.craft.titleHighlight}</span>{' '}
-              {t.craft.titleEnd}
+              <span className="italic text-amber-gold">{t.craft.titleHighlight}</span>
+              {t.craft.titleEnd ? ` ${t.craft.titleEnd}` : ''}
             </h2>
 
             <p className="text-base sm:text-lg text-bone/75 font-light leading-relaxed max-w-2xl mb-10">
